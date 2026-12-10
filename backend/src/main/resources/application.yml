@@ -5,10 +5,13 @@ spring:
   application:
     name: rentflow-backend
 
+  config:
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/rentflow}
-    username: ${DB_USERNAME:rentflow}
-    password: ${DB_PASSWORD:rentflow_secret}
+    url: ${DB_URL:jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:rentflow}}
+    username: ${DB_USERNAME:${POSTGRES_USER:rentflow}}
+    password: ${DB_PASSWORD:${POSTGRES_PASSWORD:rentflow_secret}}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 20
@@ -40,7 +43,7 @@ spring:
 
   mail:
     host: ${MAIL_HOST:localhost}
-    port: ${MAIL_PORT:1025}
+    port: ${MAIL_PORT:${MAILPIT_SMTP_PORT:1025}}
     username: ${MAIL_USERNAME:}
     password: ${MAIL_PASSWORD:}
     properties:
@@ -61,10 +64,10 @@ app:
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
   minio:
-    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
-    public-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://localhost:9000}
-    access-key: ${MINIO_ACCESS_KEY:rentflow_minio}
-    secret-key: ${MINIO_SECRET_KEY:rentflow_minio_secret}
+    endpoint: ${MINIO_ENDPOINT:http://localhost:${MINIO_API_PORT:9000}}
+    public-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://localhost:${MINIO_API_PORT:9000}}
+    access-key: ${MINIO_ACCESS_KEY:${MINIO_ROOT_USER:rentflow_minio}}
+    secret-key: ${MINIO_SECRET_KEY:${MINIO_ROOT_PASSWORD:rentflow_minio_secret}}
     region: ${MINIO_REGION:ap-southeast-1}
     buckets:
       room-photos: room-photos
