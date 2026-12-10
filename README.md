@@ -1,0 +1,23 @@
+# RentFlow — Nền tảng Quản lý & Cho thuê Nhà trọ (Multi-tenant SaaS)
+
+Hệ thống quản lý trọn vẹn vòng đời vận hành nhà trọ và căn hộ dịch vụ: từ đăng tin tìm khách công khai, đặt lịch xem/cọc giữ phòng, ký hợp đồng điện tử & bàn giao tài sản, chốt điện nước hằng tháng, thu tiền qua VietQR đến thanh lý hoàn cọc và báo cáo thu chi.
+
+## 1. Tech Stack
+
+- **Backend (`backend/`):** Java 21, Spring Boot 3.4+, Spring Security (JWT), Spring Data JPA, MapStruct, Flyway, PostgreSQL 16, Redis 7, MinIO (S3 SDK v2), OpenPDF (PDF + VietQR), Spring Scheduler & Events (`@Async`), JavaMailSender (Mailpit).
+- **Frontend (`frontend/`):** React 19, Vite, TypeScript (Strict), Tailwind CSS, Material-UI (MUI), TanStack Query v5, Zustand, Formik + Yup, `react-signature-canvas`, Recharts.
+- **Infrastructure:** Docker & Docker Compose (`postgres`, `minio`, `redis`, `mailpit`).
+
+## 2. Ba phân hệ người dùng thực tế
+
+1. **Public Marketplace (`/`, `/rooms/:id`):** Khách tìm trọ xem danh sách phòng trống công khai, lọc theo khu vực/giá/tiện ích, đặt lịch hẹn xem phòng hoặc đặt cọc giữ chỗ.
+2. **Landlord & Manager Portal (`/manage/*`):** Chủ trọ và Quản lý khu vận hành tòa nhà, phòng, tài sản phòng, khách ở cùng, hợp đồng (ký điện tử & thanh lý), chốt điện nước kèm ảnh công tơ, xuất phiếu thu VietQR, ghi nhận thu/chi vận hành và xử lý sự cố.
+3. **Tenant Portal (`/tenant/*` - Mobile-first):** Khách đang thuê xem hợp đồng PDF, đối chiếu ảnh công tơ điện nước hằng tháng, quét mã VietQR thanh toán và gửi yêu cầu sửa chữa.
+
+## 3. Khởi chạy Local
+
+```bash
+docker-compose up -d
+cd backend && ./mvnw spring-boot:run
+cd frontend && npm install && npm run dev
+```

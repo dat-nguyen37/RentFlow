@@ -1,0 +1,58 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { GuestGuard } from '@/app/guards/GuestGuard';
+import { RoleGuard } from '@/app/guards/RoleGuard';
+import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { RegisterOwnerPage } from '@/features/auth/pages/RegisterOwnerPage';
+import { LandlordDashboardPage } from '@/features/dashboard/pages/LandlordDashboardPage';
+import { MarketplaceHomePage } from '@/features/marketplace/pages/MarketplaceHomePage';
+import { TenantHomePage } from '@/features/tenant-portal/pages/TenantHomePage';
+import { LandlordLayout } from '@/layouts/LandlordLayout';
+import { PublicLayout } from '@/layouts/PublicLayout';
+import { TenantLayout } from '@/layouts/TenantLayout';
+import { ComingSoonPage } from '@/shared/pages/ComingSoonPage';
+import { ForbiddenPage } from '@/shared/pages/ForbiddenPage';
+import { NotFoundPage } from '@/shared/pages/NotFoundPage';
+
+export function AppRouter() {
+  return (
+    <Routes>
+      {/* Public Marketplace & Auth Routes */}
+      <Route element={<PublicLayout />}>
+        <Route index element={<MarketplaceHomePage />} />
+        <Route element={<GuestGuard />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterOwnerPage />} />
+        </Route>
+        <Route path="/403" element={<ForbiddenPage />} />
+      </Route>
+
+      {/* Landlord & Manager Portal (/manage/*) */}
+      <Route element={<RoleGuard allowedRoles={['OWNER', 'MANAGER']} />}>
+        <Route path="/manage" element={<LandlordLayout />}>
+          <Route index element={<Navigate to="/manage/dashboard" replace />} />
+          <Route path="dashboard" element={<LandlordDashboardPage />} />
+          <Route path="buildings" element={<ComingSoonPage title="Quản lý Khu trọ & Tòa nhà" phase="Phase 2" />} />
+          <Route path="rooms" element={<ComingSoonPage title="Sơ đồ Phòng & Tài sản phòng" phase="Phase 2" />} />
+          <Route path="bookings" element={<ComingSoonPage title="Lịch hẹn xem & Cọc giữ phòng" phase="Phase 3" />} />
+          <Route path="contracts" element={<ComingSoonPage title="Hợp đồng điện tử & Thanh lý" phase="Phase 4" />} />
+          <Route path="billing" element={<ComingSoonPage title="Chốt điện nước & Hóa đơn VietQR" phase="Phase 5" />} />
+          <Route path="expenses" element={<ComingSoonPage title="Quản lý Thu - Chi vận hành" phase="Phase 5" />} />
+          <Route path="maintenance" element={<ComingSoonPage title="Yêu cầu Sửa chữa & Bảo trì" phase="Phase 6" />} />
+        </Route>
+      </Route>
+
+      {/* Tenant Portal (/tenant/* - Mobile-First) */}
+      <Route element={<RoleGuard allowedRoles={['TENANT']} />}>
+        <Route path="/tenant" element={<TenantLayout />}>
+          <Route index element={<Navigate to="/tenant/home" replace />} />
+          <Route path="home" element={<TenantHomePage />} />
+          <Route path="invoices" element={<ComingSoonPage title="Hóa đơn & Thanh toán VietQR" phase="Phase 6" />} />
+          <Route path="contracts" element={<ComingSoonPage title="Hợp đồng thuê phòng của tôi" phase="Phase 6" />} />
+          <Route path="maintenance" element={<ComingSoonPage title="Gửi yêu cầu sửa chữa" phase="Phase 6" />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
