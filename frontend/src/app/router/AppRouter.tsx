@@ -3,8 +3,10 @@ import { GuestGuard } from '@/app/guards/GuestGuard';
 import { RoleGuard } from '@/app/guards/RoleGuard';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterOwnerPage } from '@/features/auth/pages/RegisterOwnerPage';
+import { BuildingsPage } from '@/features/buildings/pages/BuildingsPage';
 import { LandlordDashboardPage } from '@/features/dashboard/pages/LandlordDashboardPage';
 import { MarketplaceHomePage } from '@/features/marketplace/pages/MarketplaceHomePage';
+import { RoomsMapPage } from '@/features/rooms/pages/RoomsMapPage';
 import { TenantHomePage } from '@/features/tenant-portal/pages/TenantHomePage';
 import { LandlordLayout } from '@/layouts/LandlordLayout';
 import { PublicLayout } from '@/layouts/PublicLayout';
@@ -31,8 +33,8 @@ export function AppRouter() {
         <Route path="/manage" element={<LandlordLayout />}>
           <Route index element={<Navigate to="/manage/dashboard" replace />} />
           <Route path="dashboard" element={<LandlordDashboardPage />} />
-          <Route path="buildings" element={<ComingSoonPage title="Quản lý Khu trọ & Tòa nhà" phase="Phase 2" />} />
-          <Route path="rooms" element={<ComingSoonPage title="Sơ đồ Phòng & Tài sản phòng" phase="Phase 2" />} />
+          <Route path="buildings" element={<BuildingsPage />} />
+          <Route path="rooms" element={<RoomsMapPage />} />
           <Route path="bookings" element={<ComingSoonPage title="Lịch hẹn xem & Cọc giữ phòng" phase="Phase 3" />} />
           <Route path="contracts" element={<ComingSoonPage title="Hợp đồng điện tử & Thanh lý" phase="Phase 4" />} />
           <Route path="billing" element={<ComingSoonPage title="Chốt điện nước & Hóa đơn VietQR" phase="Phase 5" />} />

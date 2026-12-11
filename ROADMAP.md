@@ -9,9 +9,9 @@
 
 ## Phase 2: Quản lý Khu trọ, Phòng, Tài sản phòng & Bảng giá dịch vụ
 
-- [ ] Backend & Frontend quản lý Khu trọ (kèm thông tin tài khoản ngân hàng tạo VietQR), phân quyền Quản lý khu.
-- [ ] Quản lý Phòng trọ: Sơ đồ phòng trực quan, danh mục tài sản bàn giao trong phòng (`room_assets`), upload bộ ảnh phòng lên MinIO qua Presigned URL và bật/tắt đăng tin công khai (`is_listed`).
-- [ ] Cấu hình Bảng giá dịch vụ linh hoạt theo từng khu (điện bậc thang, đồng hồ, đầu người, cố định).
+- [x] Backend & Frontend quản lý Khu trọ (kèm thông tin tài khoản ngân hàng tạo VietQR), phân quyền Quản lý khu.
+- [x] Quản lý Phòng trọ: Sơ đồ phòng trực quan, danh mục tài sản bàn giao trong phòng (`room_assets`), upload bộ ảnh phòng lên MinIO qua Presigned URL và bật/tắt đăng tin công khai (`is_listed`).
+- [x] Cấu hình Bảng giá dịch vụ linh hoạt theo từng khu (điện bậc thang, đồng hồ, đầu người, cố định).
 
 ## Phase 3: Trang Công khai Tìm trọ & Đặt lịch xem / Cọc giữ phòng
 

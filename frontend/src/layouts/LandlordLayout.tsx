@@ -41,8 +41,8 @@ interface NavItem {
 
 const LANDLORD_NAV_ITEMS: NavItem[] = [
   { label: 'Tổng quan', path: '/manage/dashboard', icon: <DashboardRoundedIcon fontSize="small" /> },
-  { label: 'Khu trọ & Tòa nhà', path: '/manage/buildings', icon: <ApartmentRoundedIcon fontSize="small" />, badge: 'P2' },
-  { label: 'Sơ đồ phòng', path: '/manage/rooms', icon: <MeetingRoomRoundedIcon fontSize="small" />, badge: 'P2' },
+  { label: 'Khu trọ & Tòa nhà', path: '/manage/buildings', icon: <ApartmentRoundedIcon fontSize="small" /> },
+  { label: 'Sơ đồ phòng', path: '/manage/rooms', icon: <MeetingRoomRoundedIcon fontSize="small" /> },
   { label: 'Lịch xem & Giữ chỗ', path: '/manage/bookings', icon: <EventAvailableRoundedIcon fontSize="small" />, badge: 'P3' },
   { label: 'Hợp đồng điện tử', path: '/manage/contracts', icon: <DescriptionRoundedIcon fontSize="small" />, badge: 'P4' },
   { label: 'Điện nước & Hóa đơn', path: '/manage/billing', icon: <ReceiptLongRoundedIcon fontSize="small" />, badge: 'P5' },
