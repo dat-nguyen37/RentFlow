@@ -281,7 +281,7 @@ export function ServiceConfigDialog({ building, onClose }: ServiceConfigDialogPr
                       label="Đơn giá (VNĐ)"
                       type="number"
                       size="small"
-                      slotProps={{ htmlInput: { min: 0, step: 100 } }}
+                      slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                       value={form.unitPrice}
                       onChange={(e) => setForm((prev) => ({ ...prev, unitPrice: Number(e.target.value) }))}
                       required
@@ -346,7 +346,7 @@ export function ServiceConfigDialog({ building, onClose }: ServiceConfigDialogPr
                             label="Đơn giá (VNĐ)"
                             type="number"
                             size="small"
-                            slotProps={{ htmlInput: { min: 0, step: 100 } }}
+                            slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                             value={tier.unitPrice}
                             onChange={(e) => handleUpdateTier(index, 'unitPrice', e.target.value)}
                             required

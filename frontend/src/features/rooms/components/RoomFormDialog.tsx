@@ -148,7 +148,7 @@ export function RoomFormDialog({
                 <TextField
                   label="Diện tích (m²)"
                   type="number"
-                  slotProps={{ htmlInput: { min: 1, step: 0.5 } }}
+                  slotProps={{ htmlInput: { min: 1, step: 'any' } }}
                   value={form.areaSqm}
                   onChange={(e) => setForm((prev) => ({ ...prev, areaSqm: Number(e.target.value) }))}
                   required
@@ -191,7 +191,7 @@ export function RoomFormDialog({
                 <TextField
                   label="Giá thuê cơ bản (VNĐ/tháng)"
                   type="number"
-                  slotProps={{ htmlInput: { min: 0, step: 100000 } }}
+                  slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                   value={form.baseRent}
                   onChange={(e) => setForm((prev) => ({ ...prev, baseRent: Number(e.target.value) }))}
                   required
@@ -202,7 +202,7 @@ export function RoomFormDialog({
                 <TextField
                   label="Tiền cọc mặc định (VNĐ)"
                   type="number"
-                  slotProps={{ htmlInput: { min: 0, step: 100000 } }}
+                  slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                   value={form.defaultDeposit}
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, defaultDeposit: Number(e.target.value) }))

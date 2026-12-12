@@ -386,7 +386,7 @@ export function ExpensesPage() {
                     label="Số tiền (VNĐ)"
                     type="number"
                     size="small"
-                    slotProps={{ htmlInput: { min: 1, step: 10000 } }}
+                    slotProps={{ htmlInput: { min: 1, step: 'any' } }}
                     value={form.amount}
                     onChange={(e) => setForm((prev) => ({ ...prev, amount: Number(e.target.value) }))}
                     required

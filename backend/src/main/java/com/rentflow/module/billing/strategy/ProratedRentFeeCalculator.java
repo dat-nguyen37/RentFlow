@@ -22,12 +22,14 @@ public class ProratedRentFeeCalculator implements ServiceFeeCalculator {
                 ? context.monthlyRent().setScale(2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
-        BigDecimal dailyRate = monthlyRent.divide(BigDecimal.valueOf(daysInMonth), 2, RoundingMode.HALF_UP);
+        BigDecimal dailyRate = monthlyRent.divide(BigDecimal.valueOf(daysInMonth), 0, RoundingMode.HALF_UP)
+                .setScale(2, RoundingMode.HALF_UP);
         BigDecimal amount = billedDays == daysInMonth
                 ? monthlyRent
                 : monthlyRent
                         .multiply(BigDecimal.valueOf(billedDays))
-                        .divide(BigDecimal.valueOf(daysInMonth), 2, RoundingMode.HALF_UP);
+                        .divide(BigDecimal.valueOf(daysInMonth), 0, RoundingMode.HALF_UP)
+                        .setScale(2, RoundingMode.HALF_UP);
 
         return new FeeCalculationResult(
                 BigDecimal.valueOf(billedDays).setScale(2, RoundingMode.HALF_UP),

@@ -441,7 +441,7 @@ export function BookingsManagePage() {
                 label="Số tiền cọc thực nhận (VNĐ)"
                 type="number"
                 size="small"
-                slotProps={{ htmlInput: { min: 0, step: 50000 } }}
+                slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                 value={holdDepositPaid}
                 onChange={(e) => setHoldDepositPaid(Number(e.target.value))}
                 helperText="Sau khi xác nhận, thời hạn giữ chỗ sẽ được gia hạn thêm 48 giờ để lập hợp đồng."

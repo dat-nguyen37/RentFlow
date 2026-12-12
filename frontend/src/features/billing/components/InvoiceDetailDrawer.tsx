@@ -64,7 +64,7 @@ export function InvoiceDetailDrawer({ invoiceId, onClose }: InvoiceDetailDrawerP
   useEffect(() => {
     setFeedback(null);
     if (invoice) {
-      setPayAmount(invoice.remainingAmount);
+      setPayAmount(Math.round(invoice.remainingAmount));
     }
   }, [invoice, invoiceId]);
 
@@ -376,7 +376,7 @@ export function InvoiceDetailDrawer({ invoiceId, onClose }: InvoiceDetailDrawerP
                         label="Số tiền thu (VNĐ)"
                         type="number"
                         size="small"
-                        slotProps={{ htmlInput: { min: 1000, step: 50000 } }}
+                        slotProps={{ htmlInput: { min: 1000, step: 'any' } }}
                         value={payAmount}
                         onChange={(e) => setPayAmount(Number(e.target.value))}
                         required

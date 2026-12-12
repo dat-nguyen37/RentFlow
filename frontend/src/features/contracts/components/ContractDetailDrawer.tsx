@@ -857,7 +857,7 @@ export function ContractDetailDrawer({ contractId, onClose }: ContractDetailDraw
                                             <TextField
                                               type="number"
                                               size="small"
-                                              slotProps={{ htmlInput: { min: 0, step: 50000 } }}
+                                              slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                                               value={current.deductionAmount}
                                               onChange={(e) =>
                                                 setAssetDamages((prev) => ({

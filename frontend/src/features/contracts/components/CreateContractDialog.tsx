@@ -367,7 +367,7 @@ export function CreateContractDialog({ open, onClose }: CreateContractDialogProp
                     label="Giá thuê hàng tháng (VNĐ)"
                     type="number"
                     size="small"
-                    slotProps={{ htmlInput: { min: 0, step: 100000 } }}
+                    slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                     value={monthlyRent}
                     onChange={(e) => setMonthlyRent(Number(e.target.value))}
                     required
@@ -379,7 +379,7 @@ export function CreateContractDialog({ open, onClose }: CreateContractDialogProp
                     label="Tiền đặt cọc hợp đồng (VNĐ)"
                     type="number"
                     size="small"
-                    slotProps={{ htmlInput: { min: 0, step: 100000 } }}
+                    slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(Number(e.target.value))}
                     required

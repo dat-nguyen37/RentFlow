@@ -210,7 +210,7 @@ export function RecordMeterReadingDialog({
                   label="Chỉ số cũ"
                   type="number"
                   size="small"
-                  slotProps={{ htmlInput: { min: 0, step: 0.1 } }}
+                  slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                   value={previousIndex}
                   onChange={(e) => setPreviousIndex(Number(e.target.value))}
                   required
@@ -224,7 +224,7 @@ export function RecordMeterReadingDialog({
                   size="small"
                   error={isInvalidIndex}
                   helperText={isInvalidIndex ? 'Số mới phải ≥ số cũ' : `Tiêu thụ: ${usage.toFixed(1)}`}
-                  slotProps={{ htmlInput: { min: 0, step: 0.1 } }}
+                  slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                   value={currentIndex}
                   onChange={(e) => setCurrentIndex(Number(e.target.value))}
                   required

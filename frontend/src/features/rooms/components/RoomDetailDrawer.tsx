@@ -567,7 +567,7 @@ export function RoomDetailDrawer({
                             label="Giá mua (VNĐ)"
                             type="number"
                             size="small"
-                            slotProps={{ htmlInput: { min: 0, step: 50000 } }}
+                            slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                             value={assetForm.purchaseValue}
                             onChange={(e) =>
                               setAssetForm((prev) => ({
@@ -584,7 +584,7 @@ export function RoomDetailDrawer({
                             label="Giá đền bù khi hư/mất (VNĐ)"
                             type="number"
                             size="small"
-                            slotProps={{ htmlInput: { min: 0, step: 50000 } }}
+                            slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                             value={assetForm.compensationValue}
                             onChange={(e) =>
                               setAssetForm((prev) => ({
