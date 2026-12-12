@@ -4,6 +4,8 @@ import { RoleGuard } from '@/app/guards/RoleGuard';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterOwnerPage } from '@/features/auth/pages/RegisterOwnerPage';
 import { BuildingsPage } from '@/features/buildings/pages/BuildingsPage';
+import { ContractsPage } from '@/features/contracts/pages/ContractsPage';
+import { TenantContractsPage } from '@/features/contracts/pages/TenantContractsPage';
 import { LandlordDashboardPage } from '@/features/dashboard/pages/LandlordDashboardPage';
 import { BookingsManagePage } from '@/features/marketplace/pages/BookingsManagePage';
 import { MarketplaceHomePage } from '@/features/marketplace/pages/MarketplaceHomePage';
@@ -39,7 +41,7 @@ export function AppRouter() {
           <Route path="buildings" element={<BuildingsPage />} />
           <Route path="rooms" element={<RoomsMapPage />} />
           <Route path="bookings" element={<BookingsManagePage />} />
-          <Route path="contracts" element={<ComingSoonPage title="Hợp đồng điện tử & Thanh lý" phase="Phase 4" />} />
+          <Route path="contracts" element={<ContractsPage />} />
           <Route path="billing" element={<ComingSoonPage title="Chốt điện nước & Hóa đơn VietQR" phase="Phase 5" />} />
           <Route path="expenses" element={<ComingSoonPage title="Quản lý Thu - Chi vận hành" phase="Phase 5" />} />
           <Route path="maintenance" element={<ComingSoonPage title="Yêu cầu Sửa chữa & Bảo trì" phase="Phase 6" />} />
@@ -52,7 +54,7 @@ export function AppRouter() {
           <Route index element={<Navigate to="/tenant/home" replace />} />
           <Route path="home" element={<TenantHomePage />} />
           <Route path="invoices" element={<ComingSoonPage title="Hóa đơn & Thanh toán VietQR" phase="Phase 6" />} />
-          <Route path="contracts" element={<ComingSoonPage title="Hợp đồng thuê phòng của tôi" phase="Phase 6" />} />
+          <Route path="contracts" element={<TenantContractsPage />} />
           <Route path="maintenance" element={<ComingSoonPage title="Gửi yêu cầu sửa chữa" phase="Phase 6" />} />
         </Route>
       </Route>

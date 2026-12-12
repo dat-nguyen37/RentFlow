@@ -1,0 +1,53 @@
+package com.rentflow.module.contract.dto;
+
+import com.rentflow.module.contract.domain.ContractStatus;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public record ContractResponse(
+        UUID id,
+        String contractCode,
+        UUID buildingId,
+        String buildingName,
+        String buildingCode,
+        String buildingAddress,
+        UUID roomId,
+        String roomNumber,
+        BigDecimal roomAreaSqm,
+        UUID bookingId,
+        UUID tenantUserId,
+        String tenantFullName,
+        String tenantPhone,
+        String tenantEmail,
+        UUID landlordUserId,
+        String landlordFullName,
+        String landlordPhone,
+        String landlordEmail,
+        ContractStatus status,
+        LocalDate startDate,
+        LocalDate endDate,
+        BigDecimal monthlyRent,
+        BigDecimal depositAmount,
+        BigDecimal holdDepositDeducted,
+        BigDecimal depositRemainingDue,
+        Integer paymentDay,
+        String termsNotes,
+        boolean landlordSigned,
+        OffsetDateTime landlordSignedAt,
+        String landlordSignedIp,
+        boolean tenantSigned,
+        OffsetDateTime tenantSignedAt,
+        String tenantSignedIp,
+        boolean hasContractPdf,
+        OffsetDateTime terminatedAt,
+        String terminationReason,
+        BigDecimal assetDamageDeduction,
+        BigDecimal finalUtilityDeduction,
+        BigDecimal depositRefundAmount,
+        boolean hasTerminationPdf,
+        long activeMemberCount,
+        OffsetDateTime createdAt,
+        OffsetDateTime updatedAt
+) {}

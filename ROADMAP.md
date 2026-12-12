@@ -22,9 +22,9 @@
 
 ## Phase 4: Hợp đồng điện tử, Ký tay Canvas & Thanh lý hoàn cọc
 
-- [ ] Lập hợp đồng từ phòng trống hoặc chuyển đổi từ đơn Đặt giữ chỗ (tự động trừ cọc giữ chỗ đã đóng), quản lý danh sách thành viên ở cùng & ảnh CCCD trên MinIO.
-- [ ] Ký hợp đồng điện tử trên trình duyệt (`react-signature-canvas`) cho Chủ trọ & Khách thuê $\rightarrow$ OpenPDF ghép 2 chữ ký vào file PDF hợp đồng + lưu vết IP/thời gian ký + gửi Email bản sao.
-- [ ] Luồng Thanh lý hợp đồng: Chốt chỉ số điện nước lẻ ngày, đối chiếu tài sản phòng (khấu trừ hư hỏng nếu có), tính tiền cọc hoàn trả và xuất biên bản thanh lý PDF.
+- [x] Lập hợp đồng từ phòng trống hoặc chuyển đổi từ đơn Đặt giữ chỗ (tự động trừ cọc giữ chỗ đã đóng), quản lý danh sách thành viên ở cùng & ảnh CCCD trên MinIO.
+- [x] Ký hợp đồng điện tử trên trình duyệt (`react-signature-canvas`) cho Chủ trọ & Khách thuê $\rightarrow$ OpenPDF ghép 2 chữ ký vào file PDF hợp đồng + lưu vết IP/thời gian ký + gửi Email bản sao.
+- [x] Luồng Thanh lý hợp đồng: Chốt chỉ số điện nước lẻ ngày, đối chiếu tài sản phòng (khấu trừ hư hỏng nếu có), tính tiền cọc hoàn trả và xuất biên bản thanh lý PDF.
 
 ## Phase 5: Chốt điện nước, Hóa đơn VietQR & Quản lý Thu - Chi
 

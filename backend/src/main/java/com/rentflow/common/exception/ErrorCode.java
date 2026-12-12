@@ -24,6 +24,7 @@ public enum ErrorCode {
     INVALID_TIER_RULES(HttpStatus.BAD_REQUEST, "INVALID_TIER_RULES", "Cấu hình bậc thang đơn giá không hợp lệ"),
     ROOM_NOT_AVAILABLE(HttpStatus.CONFLICT, "ROOM_NOT_AVAILABLE", "Phòng hiện không còn trống để đặt giữ chỗ"),
     BOOKING_INVALID_STATE(HttpStatus.BAD_REQUEST, "BOOKING_INVALID_STATE", "Trạng thái yêu cầu đặt phòng không hợp lệ"),
+    CONTRACT_INVALID_STATE(HttpStatus.BAD_REQUEST, "CONTRACT_INVALID_STATE", "Trạng thái hợp đồng không hợp lệ cho thao tác này"),
     CONCURRENCY_CONFLICT(HttpStatus.CONFLICT, "CONCURRENCY_CONFLICT", "Dữ liệu đã được cập nhật bởi thao tác khác, vui lòng tải lại"),
     STORAGE_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "STORAGE_ERROR", "Lỗi thao tác với hệ thống lưu trữ tệp"),
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "Đã xảy ra lỗi hệ thống, vui lòng thử lại sau");
