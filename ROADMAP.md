@@ -35,7 +35,7 @@
 
 ## Phase 6: Tenant Portal, Báo cáo Lợi nhuận & Tự động hóa
 
-- [ ] Tenant Portal (Mobile-first): Khách thuê đăng nhập xem hợp đồng, hóa đơn, ảnh chụp công tơ, quét VietQR đóng tiền và gửi/theo dõi yêu cầu sửa chữa (`maintenance_tickets`).
-- [ ] Dashboard Chủ trọ: Biểu đồ Doanh thu – Chi phí – Lợi nhuận ròng theo tháng (Recharts), thống kê công nợ và tỷ lệ lấp đầy.
-- [ ] Cron Job hằng ngày: Nhắc lịch đóng tiền trước hạn 3 ngày, cảnh báo quá hạn và nhắc hợp đồng sắp hết hạn trước 30 ngày (dùng Redis Lock chống gửi trùng email).
-- [ ] Viết Unit Test (JUnit 5 + Mockito) cho các `ServiceFeeCalculator`, luồng đặt giữ chỗ đồng thời và thanh lý hợp đồng.
+- [x] Tenant Portal (Mobile-first): Khách thuê đăng nhập xem hợp đồng, hóa đơn, ảnh chụp công tơ, quét VietQR đóng tiền và gửi/theo dõi yêu cầu sửa chữa (`maintenance_tickets`).
+- [x] Dashboard Chủ trọ: Biểu đồ Doanh thu – Chi phí – Lợi nhuận ròng theo tháng (Recharts), thống kê công nợ và tỷ lệ lấp đầy.
+- [x] Cron Job hằng ngày: Nhắc lịch đóng tiền trước hạn 3 ngày, cảnh báo quá hạn và nhắc hợp đồng sắp hết hạn trước 30 ngày (dùng Redis Lock chống gửi trùng email).
+- [x] Viết Unit Test (JUnit 5 + Mockito) cho các `ServiceFeeCalculator`, luồng đặt giữ chỗ đồng thời và thanh lý hợp đồng.

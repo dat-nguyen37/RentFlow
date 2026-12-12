@@ -9,15 +9,17 @@ import { ContractsPage } from '@/features/contracts/pages/ContractsPage';
 import { TenantContractsPage } from '@/features/contracts/pages/TenantContractsPage';
 import { LandlordDashboardPage } from '@/features/dashboard/pages/LandlordDashboardPage';
 import { ExpensesPage } from '@/features/expenses/pages/ExpensesPage';
+import { ManageMaintenancePage } from '@/features/maintenance/pages/ManageMaintenancePage';
+import { TenantMaintenancePage } from '@/features/maintenance/pages/TenantMaintenancePage';
 import { BookingsManagePage } from '@/features/marketplace/pages/BookingsManagePage';
 import { MarketplaceHomePage } from '@/features/marketplace/pages/MarketplaceHomePage';
 import { PublicRoomDetailPage } from '@/features/marketplace/pages/PublicRoomDetailPage';
 import { RoomsMapPage } from '@/features/rooms/pages/RoomsMapPage';
 import { TenantHomePage } from '@/features/tenant-portal/pages/TenantHomePage';
+import { TenantInvoicesPage } from '@/features/tenant-portal/pages/TenantInvoicesPage';
 import { LandlordLayout } from '@/layouts/LandlordLayout';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { TenantLayout } from '@/layouts/TenantLayout';
-import { ComingSoonPage } from '@/shared/pages/ComingSoonPage';
 import { ForbiddenPage } from '@/shared/pages/ForbiddenPage';
 import { NotFoundPage } from '@/shared/pages/NotFoundPage';
 
@@ -46,7 +48,7 @@ export function AppRouter() {
           <Route path="contracts" element={<ContractsPage />} />
           <Route path="billing" element={<BillingPage />} />
           <Route path="expenses" element={<ExpensesPage />} />
-          <Route path="maintenance" element={<ComingSoonPage title="Yêu cầu Sửa chữa & Bảo trì" phase="Phase 6" />} />
+          <Route path="maintenance" element={<ManageMaintenancePage />} />
         </Route>
       </Route>
 
@@ -55,9 +57,9 @@ export function AppRouter() {
         <Route path="/tenant" element={<TenantLayout />}>
           <Route index element={<Navigate to="/tenant/home" replace />} />
           <Route path="home" element={<TenantHomePage />} />
-          <Route path="invoices" element={<ComingSoonPage title="Hóa đơn & Thanh toán VietQR" phase="Phase 6" />} />
+          <Route path="invoices" element={<TenantInvoicesPage />} />
           <Route path="contracts" element={<TenantContractsPage />} />
-          <Route path="maintenance" element={<ComingSoonPage title="Gửi yêu cầu sửa chữa" phase="Phase 6" />} />
+          <Route path="maintenance" element={<TenantMaintenancePage />} />
         </Route>
       </Route>
 

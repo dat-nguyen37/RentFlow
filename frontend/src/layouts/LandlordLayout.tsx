@@ -47,7 +47,7 @@ const LANDLORD_NAV_ITEMS: NavItem[] = [
   { label: 'Hợp đồng điện tử', path: '/manage/contracts', icon: <DescriptionRoundedIcon fontSize="small" /> },
   { label: 'Điện nước & Hóa đơn', path: '/manage/billing', icon: <ReceiptLongRoundedIcon fontSize="small" /> },
   { label: 'Thu - Chi vận hành', path: '/manage/expenses', icon: <AccountBalanceWalletRoundedIcon fontSize="small" /> },
-  { label: 'Sự cố & Bảo trì', path: '/manage/maintenance', icon: <BuildRoundedIcon fontSize="small" />, badge: 'P6' },
+  { label: 'Sự cố & Bảo trì', path: '/manage/maintenance', icon: <BuildRoundedIcon fontSize="small" /> },
 ];
 
 export function LandlordLayout() {

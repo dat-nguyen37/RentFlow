@@ -105,6 +105,30 @@ export const EXPENSE_CATEGORY_LABELS: Record<string, string> = {
   OTHER: 'Chi phí khác',
 };
 
+export const MAINTENANCE_STATUS_MAP: Record<string, StatusMeta> = {
+  OPEN: { label: 'Mới tiếp nhận', color: 'error' },
+  IN_PROGRESS: { label: 'Đang xử lý', color: 'warning' },
+  RESOLVED: { label: 'Đã khắc phục', color: 'success' },
+  CLOSED: { label: 'Đã đóng', color: 'default' },
+  CANCELLED: { label: 'Đã hủy', color: 'default' },
+};
+
+export const MAINTENANCE_PRIORITY_MAP: Record<string, StatusMeta> = {
+  LOW: { label: 'Thấp', color: 'default' },
+  MEDIUM: { label: 'Trung bình', color: 'info' },
+  HIGH: { label: 'Cao', color: 'warning' },
+  URGENT: { label: 'Khẩn cấp', color: 'error' },
+};
+
+export const MAINTENANCE_CATEGORY_LABELS: Record<string, string> = {
+  ELECTRICAL: 'Điện / Chiếu sáng',
+  PLUMBING: 'Nước / Ống xả',
+  APPLIANCE: 'Thiết bị (Máy lạnh, tủ lạnh...)',
+  STRUCTURAL: 'Cửa / Tường / Thấm dột',
+  INTERNET: 'Internet / Wi-Fi',
+  OTHER: 'Sự cố khác',
+};
+
 export const USER_ROLE_LABELS: Record<string, string> = {
   OWNER: 'Chủ trọ',
   MANAGER: 'Quản lý khu',
