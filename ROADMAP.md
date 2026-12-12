@@ -1,4 +1,4 @@
-# ROADMAP.md — Lộ trình Xây dựng Sản phẩm Thực tế (6 Phases)
+# ROADMAP.md — Lộ trình Xây dựng Sản phẩm Thực tế (7 Phases)
 
 ## Phase 1: Hạ tầng, Database & Xác thực Multi-tenant
 
@@ -39,3 +39,9 @@
 - [x] Dashboard Chủ trọ: Biểu đồ Doanh thu – Chi phí – Lợi nhuận ròng theo tháng (Recharts), thống kê công nợ và tỷ lệ lấp đầy.
 - [x] Cron Job hằng ngày: Nhắc lịch đóng tiền trước hạn 3 ngày, cảnh báo quá hạn và nhắc hợp đồng sắp hết hạn trước 30 ngày (dùng Redis Lock chống gửi trùng email).
 - [x] Viết Unit Test (JUnit 5 + Mockito) cho các `ServiceFeeCalculator`, luồng đặt giữ chỗ đồng thời và thanh lý hợp đồng.
+
+## Phase 7: Giám sát Hệ thống & Logs tập trung (Prometheus, Loki & Grafana)
+
+- [x] Hạ tầng Observability trong `docker-compose.yml`: Bổ sung `prometheus`, `loki` và `grafana` kèm thư mục cấu hình `monitoring/` (scrape config Prometheus, cấu hình Loki và Grafana Auto-Provisioning Datasources).
+- [x] Backend Metrics & Logs: Tích hợp `micrometer-registry-prometheus` mở endpoint `/actuator/prometheus` (JVM, CPU, HikariCP, HTTP RPS/Latency/Errors), thêm custom business metrics (đơn giữ chỗ, hợp đồng đã ký, hóa đơn phát hành, giao dịch thanh toán) và cấu hình `logback-spring.xml` đẩy structured log sang Loki (`loki-logback-appender`).
+- [x] Grafana Dashboard dựng sẵn (Provisioned JSON): Tự động nạp Dashboard **RentFlow System & Business Overview** (biểu đồ Request Rate, p95 Latency, tỷ lệ lỗi 4xx/5xx, JVM Heap/GC, DB Connections, Business KPIs và bảng Live Logs từ Loki).

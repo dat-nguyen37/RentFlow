@@ -2,6 +2,7 @@ package com.rentflow.module.marketplace.service;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.metrics.RentFlowMetrics;
 import com.rentflow.module.auth.domain.User;
 import com.rentflow.module.auth.repository.UserRepository;
 import com.rentflow.module.building.domain.Building;
@@ -55,6 +56,7 @@ public class BookingService {
     private final PublicListingService publicListingService;
     private final BookingLockService bookingLockService;
     private final TransactionTemplate transactionTemplate;
+    private final RentFlowMetrics rentFlowMetrics;
 
     public BookingResponse createPublicBooking(UUID roomId, CreateBookingRequest request) {
         if (request.bookingType() == BookingType.HOLD_DEPOSIT) {
@@ -102,6 +104,7 @@ public class BookingService {
                 .build();
 
         RoomBooking saved = roomBookingRepository.save(booking);
+        rentFlowMetrics.recordBookingCreated(BookingType.VIEWING);
         return toResponse(saved, building, room, null);
     }
 
@@ -171,6 +174,7 @@ public class BookingService {
                 .build();
 
         RoomBooking saved = roomBookingRepository.save(booking);
+        rentFlowMetrics.recordBookingCreated(BookingType.HOLD_DEPOSIT);
         return toResponse(saved, building, savedRoom, null);
     }
 

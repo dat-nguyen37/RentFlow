@@ -2,6 +2,7 @@ package com.rentflow.module.billing.service;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.metrics.RentFlowMetrics;
 import com.rentflow.module.billing.domain.Invoice;
 import com.rentflow.module.billing.domain.InvoiceStatus;
 import com.rentflow.module.billing.dto.InvoiceResponse;
@@ -34,6 +35,7 @@ public class InvoiceIssuanceService {
     private final InvoiceCalculationService invoiceCalculationService;
     private final VietQrGenerator vietQrGenerator;
     private final ApplicationEventPublisher eventPublisher;
+    private final RentFlowMetrics rentFlowMetrics;
 
     @Transactional
     public InvoiceResponse issueInvoice(UUID invoiceId, UserPrincipal principal) {
@@ -82,6 +84,8 @@ public class InvoiceIssuanceService {
         String transferNote = invoiceCalculationService.buildTransferContent(invoice, building, room);
         invoice.setVietqrContent(vietQrGenerator.buildVietQrUrl(building, invoice.getTotalAmount(), transferNote));
 
-        return invoiceRepository.save(invoice);
+        Invoice saved = invoiceRepository.save(invoice);
+        rentFlowMetrics.recordInvoiceIssued();
+        return saved;
     }
 }

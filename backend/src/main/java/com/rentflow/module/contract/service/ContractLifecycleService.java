@@ -7,6 +7,7 @@ import com.rentflow.common.port.EmailNotificationPort;
 import com.rentflow.common.port.PdfRenderPort;
 import com.rentflow.common.port.PresignedUploadPort;
 import com.rentflow.config.MinioProperties;
+import com.rentflow.infrastructure.metrics.RentFlowMetrics;
 import com.rentflow.module.auth.domain.User;
 import com.rentflow.module.auth.domain.UserRole;
 import com.rentflow.module.auth.domain.UserStatus;
@@ -82,6 +83,7 @@ public class ContractLifecycleService {
     private final PdfRenderPort pdfRenderPort;
     private final EmailNotificationPort emailNotificationPort;
     private final MinioProperties minioProperties;
+    private final RentFlowMetrics rentFlowMetrics;
 
     @Transactional
     public ContractResponse createContract(CreateContractRequest request, UserPrincipal principal) {
@@ -414,6 +416,7 @@ public class ContractLifecycleService {
         contract.setContractPdfKey(pdfKey);
 
         sendSignedContractEmails(contract, building, room, landlord, tenant, pdfBytes);
+        rentFlowMetrics.recordContractActivated();
     }
 
     private void sendSignedContractEmails(

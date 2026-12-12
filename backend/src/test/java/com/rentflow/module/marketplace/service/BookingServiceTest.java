@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.metrics.RentFlowMetrics;
 import com.rentflow.module.auth.repository.UserRepository;
 import com.rentflow.module.building.domain.Building;
 import com.rentflow.module.building.domain.Room;
@@ -59,6 +60,8 @@ class BookingServiceTest {
     private BookingLockService bookingLockService;
     @Mock
     private TransactionTemplate transactionTemplate;
+    @Mock
+    private RentFlowMetrics rentFlowMetrics;
 
     @InjectMocks
     private BookingService bookingService;

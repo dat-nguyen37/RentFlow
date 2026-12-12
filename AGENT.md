@@ -22,6 +22,9 @@ Bạn là Senior Fullstack Architect xây dựng **RentFlow** như một sản p
   - Dùng `@Version` (Optimistic Locking) trên `Room` và `Invoice` để chống 2 khách đặt giữ cùng 1 phòng hoặc 2 người tạo hợp đồng trùng phòng.
   - Cô lập dữ liệu Multi-tenant: Mọi truy vấn của Chủ trọ/Quản lý bắt buộc kiểm tra quyền sở hữu/phân công trên `building_id`.
 - **Database:** Quản lý toàn bộ schema qua Flyway (`V1__init_schema.sql`, `V2__...`), đặt `spring.jpa.hibernate.ddl-auto=validate`.
+- **Observability (PLG Stack):**
+  - Xuất metrics chuẩn Prometheus qua Spring Boot Actuator + `micrometer-registry-prometheus` (`/actuator/prometheus`), bổ sung custom business metrics bằng `MeterRegistry`.
+  - Đẩy structured logs về **Loki** (`loki-logback-appender`) và tự động provision Datasources (`Prometheus`, `Loki`) cùng Dashboard JSON cho **Grafana** trong `monitoring/`.
 
 ## 3. Tiêu chuẩn Frontend (React 19 + TypeScript)
 

@@ -59,7 +59,8 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
-                                "/actuator/health"
+                                "/actuator/health",
+                                "/actuator/prometheus"
                         ).permitAll()
                         .requestMatchers("/api/v1/manage/**").hasAnyRole("OWNER", "MANAGER")
                         .requestMatchers("/api/v1/owner/**").hasRole("OWNER")

@@ -4,9 +4,9 @@ Hệ thống quản lý trọn vẹn vòng đời vận hành nhà trọ và că
 
 ## 1. Tech Stack
 
-- **Backend (`backend/`):** Java 21, Spring Boot 3.4+, Spring Security (JWT), Spring Data JPA, MapStruct, Flyway, PostgreSQL 16, Redis 7, MinIO (S3 SDK v2), OpenPDF (PDF + VietQR), Spring Scheduler & Events (`@Async`), JavaMailSender (Mailpit).
+- **Backend (`backend/`):** Java 21, Spring Boot 3.4+, Spring Security (JWT), Spring Data JPA, MapStruct, Flyway, PostgreSQL 16, Redis 7, MinIO (S3 SDK v2), OpenPDF (PDF + VietQR), Spring Scheduler & Events (`@Async`), JavaMailSender (Mailpit), Micrometer + Prometheus + Loki Logback Appender.
 - **Frontend (`frontend/`):** React 19, Vite, TypeScript (Strict), Tailwind CSS, Material-UI (MUI), TanStack Query v5, Zustand, Formik + Yup, `react-signature-canvas`, Recharts.
-- **Infrastructure:** Docker & Docker Compose (`postgres`, `minio`, `redis`, `mailpit`).
+- **Infrastructure & Observability:** Docker & Docker Compose (`postgres`, `minio`, `redis`, `mailpit`, `prometheus`, `loki`, `grafana`).
 
 ## 2. Ba phân hệ người dùng thực tế
 

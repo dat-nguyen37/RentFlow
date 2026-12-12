@@ -2,6 +2,7 @@ package com.rentflow.module.payment.service;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.metrics.RentFlowMetrics;
 import com.rentflow.module.auth.domain.User;
 import com.rentflow.module.auth.repository.UserRepository;
 import com.rentflow.module.billing.domain.Invoice;
@@ -38,6 +39,7 @@ public class PaymentService {
     private final InvoiceCalculationService invoiceCalculationService;
     private final UserRepository userRepository;
     private final InAppNotificationRepository notificationRepository;
+    private final RentFlowMetrics rentFlowMetrics;
 
     @Transactional
     public PaymentTransactionResponse recordPayment(
@@ -81,6 +83,7 @@ public class PaymentService {
                 .notes(trimToNull(request.notes()))
                 .build();
         PaymentTransaction saved = paymentTransactionRepository.save(tx);
+        rentFlowMetrics.recordPaymentRecorded(request.paymentMethod());
 
         notificationRepository.save(InAppNotification.builder()
                 .userId(invoice.getTenantUserId())
