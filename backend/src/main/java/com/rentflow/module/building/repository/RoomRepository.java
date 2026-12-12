@@ -18,4 +18,6 @@ public interface RoomRepository extends JpaRepository<Room, UUID> {
     boolean existsByBuildingIdAndRoomNumberIgnoreCaseAndIdNot(UUID buildingId, String roomNumber, UUID excludeId);
 
     long countByBuildingIdAndStatus(UUID buildingId, RoomStatus status);
+
+    List<Room> findByIsListedTrueAndStatusInOrderByUpdatedAtDesc(Collection<RoomStatus> statuses);
 }

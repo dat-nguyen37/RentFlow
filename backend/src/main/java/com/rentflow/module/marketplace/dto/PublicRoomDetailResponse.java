@@ -1,0 +1,40 @@
+package com.rentflow.module.marketplace.dto;
+
+import com.rentflow.module.building.domain.RoomStatus;
+import com.rentflow.module.building.dto.RoomAssetResponse;
+import com.rentflow.module.building.dto.ServiceConfigResponse;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.UUID;
+
+public record PublicRoomDetailResponse(
+        UUID id,
+        UUID buildingId,
+        String buildingName,
+        String buildingCode,
+        String address,
+        String ward,
+        String district,
+        String city,
+        Integer totalFloors,
+        String buildingDescription,
+        String bankCode,
+        String bankAccountNumber,
+        String bankAccountName,
+        String roomNumber,
+        Integer floor,
+        BigDecimal areaSqm,
+        BigDecimal baseRent,
+        BigDecimal defaultDeposit,
+        BigDecimal suggestedHoldDeposit,
+        Integer maxOccupants,
+        RoomStatus status,
+        String listingTitle,
+        String description,
+        List<String> amenities,
+        List<String> photos,
+        List<ServiceConfigResponse> services,
+        List<RoomAssetResponse> assets,
+        OffsetDateTime updatedAt
+) {}

@@ -15,10 +15,10 @@
 
 ## Phase 3: Trang Công khai Tìm trọ & Đặt lịch xem / Cọc giữ phòng
 
-- [ ] Public Marketplace (Frontend): Trang tìm phòng cho khách vãng lai (lọc theo khu vực, giá, diện tích, tiện ích), trang chi tiết phòng với thư viện ảnh thật.
-- [ ] Luồng Đặt lịch xem phòng (`VIEWING`) và Đặt cọc giữ chỗ (`HOLD_DEPOSIT`) có Optimistic Locking (`@Version`) / Redis Lock chống đặt trùng phòng.
-- [ ] Cron Job tự động giải phóng phòng khi đơn giữ chỗ quá hạn (`hold_expires_at`).
-- [ ] Màn hình quản lý yêu cầu xem/đặt phòng cho Chủ trọ (xác nhận lịch hẹn, xác nhận nhận cọc giữ chỗ).
+- [x] Public Marketplace (Frontend): Trang tìm phòng cho khách vãng lai (lọc theo khu vực, giá, diện tích, tiện ích), trang chi tiết phòng với thư viện ảnh thật.
+- [x] Luồng Đặt lịch xem phòng (`VIEWING`) và Đặt cọc giữ chỗ (`HOLD_DEPOSIT`) có Optimistic Locking (`@Version`) / Redis Lock chống đặt trùng phòng.
+- [x] Cron Job tự động giải phóng phòng khi đơn giữ chỗ quá hạn (`hold_expires_at`).
+- [x] Màn hình quản lý yêu cầu xem/đặt phòng cho Chủ trọ (xác nhận lịch hẹn, xác nhận nhận cọc giữ chỗ).
 
 ## Phase 4: Hợp đồng điện tử, Ký tay Canvas & Thanh lý hoàn cọc
 

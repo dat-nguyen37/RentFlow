@@ -62,6 +62,11 @@ export const BOOKING_STATUS_MAP: Record<string, StatusMeta> = {
   CONVERTED_TO_CONTRACT: { label: 'Đã lập hợp đồng', color: 'success' },
 };
 
+export const BOOKING_TYPE_LABELS: Record<string, string> = {
+  VIEWING: 'Đặt lịch xem phòng',
+  HOLD_DEPOSIT: 'Đặt cọc giữ chỗ',
+};
+
 export const CONTRACT_STATUS_MAP: Record<string, StatusMeta> = {
   DRAFT: { label: 'Bản nháp', color: 'default' },
   PENDING_SIGNATURES: { label: 'Chờ ký điện tử', color: 'warning' },
