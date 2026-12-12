@@ -43,6 +43,7 @@ public class OpenPdfRenderAdapter implements PdfRenderPort {
         return switch (templateName) {
             case "contract" -> renderContractPdf(variables);
             case "termination" -> renderTerminationPdf(variables);
+            case "invoice" -> renderInvoicePdf(variables);
             default -> throw new BusinessException(
                     ErrorCode.INVALID_REQUEST,
                     "Không hỗ trợ mẫu tài liệu PDF: " + templateName
@@ -230,6 +231,107 @@ public class OpenPdfRenderAdapter implements PdfRenderPort {
         } catch (Exception ex) {
             log.error("Failed to render termination PDF", ex);
             throw new BusinessException(ErrorCode.INTERNAL_SERVER_ERROR, "Không thể tạo biên bản thanh lý PDF", ex);
+        }
+    }
+
+    private byte[] renderInvoicePdf(Map<String, Object> vars) {
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            Document doc = new Document(PageSize.A4, 42, 42, 36, 36);
+            PdfWriter.getInstance(doc, out);
+            doc.open();
+
+            BaseFont baseFont = resolveBaseFont();
+            Font titleFont = new Font(baseFont, 15, Font.BOLD, new Color(6, 95, 70));
+            Font sectionFont = new Font(baseFont, 11, Font.BOLD, new Color(15, 23, 42));
+            Font bodyFont = new Font(baseFont, 9.5f, Font.NORMAL, Color.BLACK);
+            Font boldFont = new Font(baseFont, 9.5f, Font.BOLD, Color.BLACK);
+            Font smallFont = new Font(baseFont, 8.5f, Font.ITALIC, Color.DARK_GRAY);
+
+            Paragraph title = new Paragraph("PHIEU THU TIEN PHONG & DICH VU\n", titleFont);
+            title.setAlignment(Element.ALIGN_CENTER);
+            doc.add(title);
+
+            Paragraph sub = new Paragraph(
+                    "Ma hoa don: " + str(vars.get("invoiceCode"))
+                            + " | Ky thanh toan: " + str(vars.get("billingMonth"))
+                            + " | Han dong: " + str(vars.get("dueDate")) + "\n\n",
+                    bodyFont
+            );
+            sub.setAlignment(Element.ALIGN_CENTER);
+            doc.add(sub);
+
+            PdfPTable infoTable = new PdfPTable(2);
+            infoTable.setWidthPercentage(100);
+            infoTable.setSpacingAfter(10);
+            addKeyValueRow(infoTable, "Khu tro / Phong", str(vars.get("buildingName")) + " - Phong " + str(vars.get("roomNumber")), boldFont, bodyFont);
+            addKeyValueRow(infoTable, "Khach thue", str(vars.get("tenantName")) + " (" + str(vars.get("tenantPhone")) + ")", boldFont, bodyFont);
+            addKeyValueRow(infoTable, "Ngay phat hanh", str(vars.get("issueDate")), boldFont, bodyFont);
+            doc.add(infoTable);
+
+            doc.add(new Paragraph("CHI TIET CAC KHOAN PHI", sectionFont));
+            PdfPTable itemsTable = new PdfPTable(new float[]{4.2f, 1.3f, 2f, 2.2f});
+            itemsTable.setWidthPercentage(100);
+            itemsTable.setSpacingBefore(6);
+            itemsTable.setSpacingAfter(10);
+            addTableHeader(itemsTable, List.of("Hang muc", "So luong", "Don gia", "Thanh tien"), boldFont);
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> items = (List<Map<String, Object>>) vars.getOrDefault("items", List.of());
+            for (Map<String, Object> item : items) {
+                addPlainCell(itemsTable, str(item.get("description")), bodyFont, Element.ALIGN_LEFT);
+                addPlainCell(itemsTable, str(item.get("quantity")) + " " + str(item.get("unitLabel")), bodyFont, Element.ALIGN_CENTER);
+                addPlainCell(itemsTable, formatVnd(item.get("unitPriceSnapshot")), bodyFont, Element.ALIGN_RIGHT);
+                addPlainCell(itemsTable, formatVnd(item.get("amount")), bodyFont, Element.ALIGN_RIGHT);
+            }
+            doc.add(itemsTable);
+
+            PdfPTable totalsTable = new PdfPTable(2);
+            totalsTable.setWidthPercentage(100);
+            totalsTable.setSpacingAfter(12);
+            addKeyValueRow(totalsTable, "Tam tinh", formatVnd(vars.get("subtotalAmount")), boldFont, bodyFont);
+            addKeyValueRow(totalsTable, "Dieu chinh phat sinh", formatVnd(vars.get("adjustmentAmount")), boldFont, bodyFont);
+            addKeyValueRow(totalsTable, "TONG CONG PHAI THANH TOAN", formatVnd(vars.get("totalAmount")), boldFont, titleFont);
+            addKeyValueRow(totalsTable, "Da thanh toan", formatVnd(vars.get("paidAmount")), boldFont, bodyFont);
+            doc.add(totalsTable);
+
+            // VietQR Payment Box
+            doc.add(new Paragraph("THONG TIN CHUYEN KHOAN VIETQR", sectionFont));
+            PdfPTable qrTable = new PdfPTable(new float[]{3.2f, 1.8f});
+            qrTable.setWidthPercentage(100);
+            qrTable.setSpacingBefore(6);
+
+            String bankInfo = "Ngan hang: " + str(vars.get("bankCode")) + "\n"
+                    + "So tai khoan: " + str(vars.get("bankAccountNumber")) + "\n"
+                    + "Chu tai khoan: " + str(vars.get("bankAccountName")) + "\n"
+                    + "So tien: " + formatVnd(vars.get("remainingAmount")) + "\n"
+                    + "Noi dung CK: " + str(vars.get("transferContent"));
+            addInfoCell(qrTable, bankInfo, bodyFont);
+
+            PdfPCell qrCell = new PdfPCell();
+            qrCell.setPadding(8);
+            qrCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+            qrCell.setBorderColor(new Color(203, 213, 225));
+            byte[] qrImageBytes = (byte[]) vars.get("vietQrImageBytes");
+            if (qrImageBytes != null && qrImageBytes.length > 0) {
+                try {
+                    Image qrImg = Image.getInstance(qrImageBytes);
+                    qrImg.scaleToFit(120, 120);
+                    qrImg.setAlignment(Element.ALIGN_CENTER);
+                    qrCell.addElement(qrImg);
+                } catch (Exception ex) {
+                    qrCell.addElement(new Paragraph("Quet ma VietQR tren ung dung RentFlow", smallFont));
+                }
+            } else {
+                qrCell.addElement(new Paragraph("Quet ma VietQR tren cong Khach thue RentFlow", smallFont));
+            }
+            qrTable.addCell(qrCell);
+            doc.add(qrTable);
+
+            doc.close();
+            return out.toByteArray();
+        } catch (Exception ex) {
+            log.error("Failed to render invoice PDF", ex);
+            throw new BusinessException(ErrorCode.INTERNAL_SERVER_ERROR, "Không thể tạo phiếu thu PDF", ex);
         }
     }
 

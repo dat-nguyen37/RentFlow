@@ -28,10 +28,10 @@
 
 ## Phase 5: Chốt điện nước, Hóa đơn VietQR & Quản lý Thu - Chi
 
-- [ ] Chốt chỉ số điện nước hằng tháng (bắt buộc ảnh công tơ qua Presigned URL, chặn số mới < số cũ).
-- [ ] Tính hóa đơn hàng loạt bằng `BigDecimal` + Strategy Pattern (hỗ trợ tiền phòng lẻ ngày, cộng/trừ khoản phát sinh đột xuất, lưu snapshot đơn giá).
-- [ ] Phát hành hóa đơn (`InvoiceIssuedEvent` `@Async`): Tạo phiếu thu PDF tích hợp mã VietQR động + gửi Email & thông báo In-App.
-- [ ] Ghi nhận thanh toán (toàn phần / từng phần) và quản lý Chi phí vận hành khu trọ (`building_expenses`).
+- [x] Chốt chỉ số điện nước hằng tháng (bắt buộc ảnh công tơ qua Presigned URL, chặn số mới < số cũ).
+- [x] Tính hóa đơn hàng loạt bằng `BigDecimal` + Strategy Pattern (hỗ trợ tiền phòng lẻ ngày, cộng/trừ khoản phát sinh đột xuất, lưu snapshot đơn giá).
+- [x] Phát hành hóa đơn (`InvoiceIssuedEvent` `@Async`): Tạo phiếu thu PDF tích hợp mã VietQR động + gửi Email & thông báo In-App.
+- [x] Ghi nhận thanh toán (toàn phần / từng phần) và quản lý Chi phí vận hành khu trọ (`building_expenses`).
 
 ## Phase 6: Tenant Portal, Báo cáo Lợi nhuận & Tự động hóa
 

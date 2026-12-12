@@ -1,0 +1,42 @@
+package com.rentflow.module.billing.dto;
+
+import com.rentflow.module.billing.domain.InvoiceStatus;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.UUID;
+
+public record InvoiceResponse(
+        UUID id,
+        String invoiceCode,
+        UUID buildingId,
+        String buildingName,
+        String buildingCode,
+        String bankCode,
+        String bankAccountNumber,
+        String bankAccountName,
+        UUID roomId,
+        String roomNumber,
+        UUID contractId,
+        UUID tenantUserId,
+        String tenantFullName,
+        String tenantPhone,
+        String tenantEmail,
+        String billingMonth,
+        LocalDate issueDate,
+        LocalDate dueDate,
+        BigDecimal subtotalAmount,
+        BigDecimal adjustmentAmount,
+        BigDecimal totalAmount,
+        BigDecimal paidAmount,
+        BigDecimal remainingAmount,
+        InvoiceStatus status,
+        boolean hasPdf,
+        String vietqrUrl,
+        String notes,
+        OffsetDateTime issuedAt,
+        OffsetDateTime paidAt,
+        List<InvoiceItemResponse> items,
+        OffsetDateTime createdAt
+) {}

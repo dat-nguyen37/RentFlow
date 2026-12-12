@@ -85,6 +85,26 @@ export const INVOICE_STATUS_MAP: Record<string, StatusMeta> = {
   VOID: { label: 'Đã hủy bỏ', color: 'default' },
 };
 
+export const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  VIETQR: 'Quét mã VietQR',
+  BANK_TRANSFER: 'Chuyển khoản ngân hàng',
+  CASH: 'Tiền mặt',
+  MOMO: 'Ví MoMo',
+  OTHER: 'Khác',
+};
+
+export const EXPENSE_CATEGORY_LABELS: Record<string, string> = {
+  ELECTRICITY_MAIN: 'Điện tổng tòa nhà',
+  WATER_MAIN: 'Nước tổng tòa nhà',
+  INTERNET_MAIN: 'Cước Internet tổng',
+  REPAIR: 'Sửa chữa thiết bị',
+  MAINTENANCE: 'Bảo trì định kỳ',
+  CLEANING: 'Vệ sinh khu chung',
+  STAFF_SALARY: 'Lương nhân sự / Quản lý',
+  TAX_FEE: 'Thuế & Lệ phí',
+  OTHER: 'Chi phí khác',
+};
+
 export const USER_ROLE_LABELS: Record<string, string> = {
   OWNER: 'Chủ trọ',
   MANAGER: 'Quản lý khu',

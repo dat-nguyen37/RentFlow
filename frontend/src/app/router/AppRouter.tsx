@@ -3,10 +3,12 @@ import { GuestGuard } from '@/app/guards/GuestGuard';
 import { RoleGuard } from '@/app/guards/RoleGuard';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterOwnerPage } from '@/features/auth/pages/RegisterOwnerPage';
+import { BillingPage } from '@/features/billing/pages/BillingPage';
 import { BuildingsPage } from '@/features/buildings/pages/BuildingsPage';
 import { ContractsPage } from '@/features/contracts/pages/ContractsPage';
 import { TenantContractsPage } from '@/features/contracts/pages/TenantContractsPage';
 import { LandlordDashboardPage } from '@/features/dashboard/pages/LandlordDashboardPage';
+import { ExpensesPage } from '@/features/expenses/pages/ExpensesPage';
 import { BookingsManagePage } from '@/features/marketplace/pages/BookingsManagePage';
 import { MarketplaceHomePage } from '@/features/marketplace/pages/MarketplaceHomePage';
 import { PublicRoomDetailPage } from '@/features/marketplace/pages/PublicRoomDetailPage';
@@ -42,8 +44,8 @@ export function AppRouter() {
           <Route path="rooms" element={<RoomsMapPage />} />
           <Route path="bookings" element={<BookingsManagePage />} />
           <Route path="contracts" element={<ContractsPage />} />
-          <Route path="billing" element={<ComingSoonPage title="Chốt điện nước & Hóa đơn VietQR" phase="Phase 5" />} />
-          <Route path="expenses" element={<ComingSoonPage title="Quản lý Thu - Chi vận hành" phase="Phase 5" />} />
+          <Route path="billing" element={<BillingPage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
           <Route path="maintenance" element={<ComingSoonPage title="Yêu cầu Sửa chữa & Bảo trì" phase="Phase 6" />} />
         </Route>
       </Route>
