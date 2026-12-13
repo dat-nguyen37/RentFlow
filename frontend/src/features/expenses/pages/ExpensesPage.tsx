@@ -42,7 +42,9 @@ import type {
   ExpensePayload,
 } from '@/features/expenses/types/expense.types';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
+import { AppTablePagination } from '@/shared/components/AppTablePagination';
 import { EXPENSE_CATEGORY_LABELS } from '@/shared/constants/statusMaps';
+import { useTablePagination } from '@/shared/hooks/useTablePagination';
 import { formatDate, formatVnd } from '@/shared/utils/format';
 
 function currentMonth(): string {
@@ -81,6 +83,7 @@ export function ExpensesPage() {
   const createMutation = useCreateExpenseMutation();
   const updateMutation = useUpdateExpenseMutation();
   const deleteMutation = useDeleteExpenseMutation();
+  const pagination = useTablePagination(expenses, 10);
 
   const openCreate = () => {
     setEditingExpense(null);
@@ -279,7 +282,7 @@ export function ExpensesPage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {expenses.map((exp) => (
+              {pagination.paginatedItems.map((exp) => (
                 <TableRow key={exp.id} hover>
                   <TableCell>{formatDate(exp.expenseDate)}</TableCell>
                   <TableCell>
@@ -322,6 +325,13 @@ export function ExpensesPage() {
               ))}
             </TableBody>
           </Table>
+          <AppTablePagination
+            count={pagination.totalCount}
+            page={pagination.page}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={pagination.setPage}
+            onRowsPerPageChange={pagination.setRowsPerPage}
+          />
         </TableContainer>
       )}
 

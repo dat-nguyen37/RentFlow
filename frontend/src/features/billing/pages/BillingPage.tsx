@@ -38,7 +38,9 @@ import {
 import type { InvoiceStatus } from '@/features/billing/types/billing.types';
 import { useBuildingsQuery } from '@/features/buildings/hooks/useBuildings';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
+import { AppTablePagination } from '@/shared/components/AppTablePagination';
 import { INVOICE_STATUS_MAP } from '@/shared/constants/statusMaps';
+import { useTablePagination } from '@/shared/hooks/useTablePagination';
 import { formatDate, formatDateTime, formatVnd } from '@/shared/utils/format';
 
 function currentBillingMonth(): string {
@@ -113,6 +115,8 @@ export function BillingPage() {
   const totalPaidAll = invoices.reduce((sum, i) => sum + i.paidAmount, 0);
   const totalRemainingAll = invoices.reduce((sum, i) => sum + i.remainingAmount, 0);
   const draftCount = invoices.filter((i) => i.status === 'DRAFT').length;
+  const meterPagination = useTablePagination(meterReadings, 10);
+  const invoicePagination = useTablePagination(invoices, 10);
 
   return (
     <Stack spacing={3}>
@@ -302,7 +306,7 @@ export function BillingPage() {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {meterReadings.map((r) => (
+                    {meterPagination.paginatedItems.map((r) => (
                       <TableRow key={r.id} hover>
                         <TableCell>
                           <Typography variant="body2" fontWeight={700}>
@@ -341,6 +345,13 @@ export function BillingPage() {
                     ))}
                   </TableBody>
                 </Table>
+                <AppTablePagination
+                  count={meterPagination.totalCount}
+                  page={meterPagination.page}
+                  rowsPerPage={meterPagination.rowsPerPage}
+                  onPageChange={meterPagination.setPage}
+                  onRowsPerPageChange={meterPagination.setRowsPerPage}
+                />
               </TableContainer>
             )}
           </Box>
@@ -391,7 +402,7 @@ export function BillingPage() {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {invoices.map((inv) => {
+                    {invoicePagination.paginatedItems.map((inv) => {
                       const meta = INVOICE_STATUS_MAP[inv.status];
                       return (
                         <TableRow key={inv.id} hover>
@@ -447,6 +458,13 @@ export function BillingPage() {
                     })}
                   </TableBody>
                 </Table>
+                <AppTablePagination
+                  count={invoicePagination.totalCount}
+                  page={invoicePagination.page}
+                  rowsPerPage={invoicePagination.rowsPerPage}
+                  onPageChange={invoicePagination.setPage}
+                  onRowsPerPageChange={invoicePagination.setRowsPerPage}
+                />
               </TableContainer>
             )}
           </Box>

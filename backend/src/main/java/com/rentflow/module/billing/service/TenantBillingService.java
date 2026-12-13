@@ -47,11 +47,12 @@ public class TenantBillingService {
 
     @Transactional(readOnly = true)
     public List<InvoiceResponse> listTenantInvoices(UserPrincipal principal) {
-        return invoiceRepository.findByTenantUserIdOrderByBillingMonthDescCreatedAtDesc(principal.getId())
+        List<Invoice> invoices = invoiceRepository
+                .findByTenantUserIdOrderByBillingMonthDescCreatedAtDesc(principal.getId())
                 .stream()
                 .filter(inv -> inv.getStatus() != InvoiceStatus.DRAFT)
-                .map(invoiceCalculationService::enrichSingleInvoice)
                 .toList();
+        return invoiceCalculationService.enrichInvoicesBatch(invoices, true);
     }
 
     @Transactional(readOnly = true)
@@ -86,13 +87,9 @@ public class TenantBillingService {
             return List.of();
         }
         Set<UUID> roomIds = contracts.stream().map(Contract::getRoomId).collect(Collectors.toSet());
-        List<MeterReading> readings = roomIds.stream()
-                .flatMap(roomId -> (billingMonth != null && !billingMonth.isBlank())
-                        ? meterReadingRepository.findByRoomIdAndBillingMonth(roomId, billingMonth).stream()
-                        : meterReadingRepository.findByBuildingIdOrderByBillingMonthDescRecordedAtDesc(
-                                contracts.stream().filter(c -> c.getRoomId().equals(roomId)).findFirst().orElseThrow().getBuildingId()
-                        ).stream().filter(r -> r.getRoomId().equals(roomId)))
-                .toList();
+        List<MeterReading> readings = (billingMonth != null && !billingMonth.isBlank())
+                ? meterReadingRepository.findByRoomIdInAndBillingMonthOrderByRecordedAtDesc(roomIds, billingMonth)
+                : meterReadingRepository.findByRoomIdInOrderByBillingMonthDescRecordedAtDesc(roomIds);
 
         if (readings.isEmpty()) {
             return List.of();

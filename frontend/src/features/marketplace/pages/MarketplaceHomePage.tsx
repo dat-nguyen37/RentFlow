@@ -59,6 +59,7 @@ export function MarketplaceHomePage() {
   const [minArea, setMinArea] = useState<number | undefined>(undefined);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(6);
 
   const { data: filterOptions } = usePublicFiltersQuery();
 
@@ -78,9 +79,9 @@ export function MarketplaceHomePage() {
       minArea,
       amenities: selectedAmenities.length > 0 ? selectedAmenities : undefined,
       page,
-      size: 12,
+      size: pageSize,
     };
-  }, [city, district, keyword, minArea, page, priceRangeIdx, selectedAmenities]);
+  }, [city, district, keyword, minArea, page, pageSize, priceRangeIdx, selectedAmenities]);
 
   const { data: pageData, isLoading, error } = usePublicRoomsQuery(searchParams);
 
@@ -311,10 +312,31 @@ export function MarketplaceHomePage() {
           </Stack>
         </Card>
 
-        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          justifyContent="space-between"
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          spacing={1.5}
+          sx={{ mb: 2 }}
+        >
           <Typography variant="subtitle1" fontWeight={700}>
             {pageData ? `${pageData.totalElements} phòng đang mở cho thuê` : 'Danh sách phòng trọ'}
           </Typography>
+          <TextField
+            select
+            size="small"
+            label="Hiển thị"
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
+              setPage(0);
+            }}
+            sx={{ minWidth: 140, bgcolor: 'white' }}
+          >
+            <MenuItem value={6}>6 phòng / trang</MenuItem>
+            <MenuItem value={12}>12 phòng / trang</MenuItem>
+            <MenuItem value={24}>24 phòng / trang</MenuItem>
+          </TextField>
         </Stack>
 
         {error && (
@@ -480,15 +502,26 @@ export function MarketplaceHomePage() {
               })}
             </Grid>
 
-            {pageData.totalPages > 1 && (
-              <Box className="mt-8 flex justify-center">
+            {pageData.totalPages >= 1 && (
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                justifyContent="space-between"
+                alignItems="center"
+                spacing={2}
+                className="mt-8 pt-4 border-t border-slate-200"
+              >
+                <Typography variant="caption" color="text.secondary">
+                  Trang <strong>{page + 1}</strong> / {Math.max(pageData.totalPages, 1)} • Tổng{' '}
+                  <strong>{pageData.totalElements}</strong> phòng
+                </Typography>
                 <Pagination
-                  count={pageData.totalPages}
+                  count={Math.max(pageData.totalPages, 1)}
                   page={page + 1}
                   color="primary"
+                  shape="rounded"
                   onChange={(_e, value) => setPage(value - 1)}
                 />
-              </Box>
+              </Stack>
             )}
           </>
         )}

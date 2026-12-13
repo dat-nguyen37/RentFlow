@@ -3,6 +3,7 @@ package com.rentflow.module.marketplace.service;
 import com.rentflow.common.dto.PageResponse;
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.cache.RedisCacheService;
 import com.rentflow.module.building.domain.Building;
 import com.rentflow.module.building.domain.Room;
 import com.rentflow.module.building.domain.RoomStatus;
@@ -18,6 +19,7 @@ import com.rentflow.module.marketplace.dto.PublicRoomDetailResponse;
 import com.rentflow.module.marketplace.dto.PublicRoomSummaryResponse;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -44,6 +46,7 @@ public class PublicListingService {
     private final ServiceConfigRepository serviceConfigRepository;
     private final RoomAssetRepository roomAssetRepository;
     private final BuildingMapper buildingMapper;
+    private final RedisCacheService redisCacheService;
 
     @Transactional(readOnly = true)
     public PageResponse<PublicRoomSummaryResponse> searchListings(
@@ -121,6 +124,15 @@ public class PublicListingService {
 
     @Transactional(readOnly = true)
     public MarketplaceFiltersResponse getFilterOptions() {
+        return redisCacheService.getOrCompute(
+                RedisCacheService.PUBLIC_FILTERS_KEY,
+                MarketplaceFiltersResponse.class,
+                Duration.ofMinutes(5),
+                this::computeFilterOptionsFromDb
+        );
+    }
+
+    private MarketplaceFiltersResponse computeFilterOptionsFromDb() {
         List<Room> listedRooms = roomRepository.findByIsListedTrueAndStatusInOrderByUpdatedAtDesc(
                 PUBLIC_VISIBLE_STATUSES
         );

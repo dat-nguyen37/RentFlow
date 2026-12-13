@@ -41,11 +41,13 @@ import type {
   RoomBooking,
 } from '@/features/marketplace/types/marketplace.types';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
+import { AppTablePagination } from '@/shared/components/AppTablePagination';
 import {
   BOOKING_STATUS_MAP,
   BOOKING_TYPE_LABELS,
   ROOM_STATUS_MAP,
 } from '@/shared/constants/statusMaps';
+import { useTablePagination } from '@/shared/hooks/useTablePagination';
 import { formatDateTime, formatVnd } from '@/shared/utils/format';
 
 export function BookingsManagePage() {
@@ -125,6 +127,7 @@ export function BookingsManagePage() {
     (b) => b.bookingType === 'HOLD_DEPOSIT' && (b.status === 'PENDING' || b.status === 'CONFIRMED'),
   ).length;
   const viewingCount = bookings.filter((b) => b.bookingType === 'VIEWING').length;
+  const pagination = useTablePagination(bookings, 10);
 
   return (
     <Stack spacing={3}>
@@ -270,7 +273,7 @@ export function BookingsManagePage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {bookings.map((booking) => {
+              {pagination.paginatedItems.map((booking) => {
                 const statusMeta = BOOKING_STATUS_MAP[booking.status];
                 const roomMeta = booking.roomStatus ? ROOM_STATUS_MAP[booking.roomStatus] : null;
                 const isHold = booking.bookingType === 'HOLD_DEPOSIT';
@@ -413,6 +416,13 @@ export function BookingsManagePage() {
               })}
             </TableBody>
           </Table>
+          <AppTablePagination
+            count={pagination.totalCount}
+            page={pagination.page}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={pagination.setPage}
+            onRowsPerPageChange={pagination.setRowsPerPage}
+          />
         </TableContainer>
       )}
 

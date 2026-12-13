@@ -1,5 +1,6 @@
 package com.rentflow.module.dashboard.service;
 
+import com.rentflow.infrastructure.cache.RedisCacheService;
 import com.rentflow.module.billing.domain.Invoice;
 import com.rentflow.module.billing.domain.InvoiceStatus;
 import com.rentflow.module.billing.repository.InvoiceRepository;
@@ -21,6 +22,7 @@ import com.rentflow.module.payment.repository.PaymentTransactionRepository;
 import com.rentflow.security.UserPrincipal;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.YearMonth;
@@ -45,10 +47,26 @@ public class DashboardService {
     private final BuildingExpenseRepository expenseRepository;
     private final ContractRepository contractRepository;
     private final MaintenanceTicketRepository maintenanceTicketRepository;
+    private final RedisCacheService redisCacheService;
 
     @Transactional(readOnly = true)
     public DashboardSummaryResponse getSummary(UUID buildingId, int months, UserPrincipal principal) {
         int safeMonths = Math.min(Math.max(months, 3), 12);
+        String cacheKey = String.format(
+                "rentflow:cache:dashboard:%s:%s:%d",
+                principal.getId(),
+                buildingId != null ? buildingId : "all",
+                safeMonths
+        );
+        return redisCacheService.getOrCompute(
+                cacheKey,
+                DashboardSummaryResponse.class,
+                Duration.ofSeconds(60),
+                () -> computeSummaryFromDb(buildingId, safeMonths, principal)
+        );
+    }
+
+    private DashboardSummaryResponse computeSummaryFromDb(UUID buildingId, int safeMonths, UserPrincipal principal) {
         List<Building> buildings = buildingId != null
                 ? List.of(buildingAccessService.requireBuildingAccess(buildingId, principal))
                 : buildingAccessService.listAccessibleBuildings(principal);

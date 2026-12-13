@@ -101,29 +101,59 @@ public class InvoiceCalculationService {
                 .filter(s -> Boolean.TRUE.equals(s.getIsActive()))
                 .toList();
 
-        List<InvoiceResponse> generated = new ArrayList<>();
+        // Batch pre-fetch to avoid N+1 queries inside the contract loop
+        Set<UUID> existingContractIds = invoiceRepository
+                .findByBuildingIdAndBillingMonth(building.getId(), request.billingMonth())
+                .stream()
+                .map(Invoice::getContractId)
+                .collect(Collectors.toSet());
+
+        List<Contract> contractsToBill = activeContracts.stream()
+                .filter(c -> !existingContractIds.contains(c.getId()))
+                .toList();
+        if (contractsToBill.isEmpty()) {
+            return List.of();
+        }
+
+        Set<UUID> contractIds = contractsToBill.stream().map(Contract::getId).collect(Collectors.toSet());
+        Map<UUID, Long> memberCountByContract = contractMemberRepository
+                .countActiveMembersByContractIds(contractIds)
+                .stream()
+                .collect(Collectors.toMap(
+                        ContractMemberRepository.ContractActiveMemberCount::getContractId,
+                        ContractMemberRepository.ContractActiveMemberCount::getActiveCount
+                ));
+
+        Map<UUID, Map<UUID, MeterReading>> readingsByRoomAndService = meterReadingRepository
+                .findByBuildingIdAndBillingMonthOrderByRecordedAtDesc(building.getId(), request.billingMonth())
+                .stream()
+                .collect(Collectors.groupingBy(
+                        MeterReading::getRoomId,
+                        Collectors.toMap(MeterReading::getServiceConfigId, Function.identity(), (a, b) -> a)
+                ));
+
+        Set<UUID> roomIds = contractsToBill.stream().map(Contract::getRoomId).collect(Collectors.toSet());
+        Map<UUID, Room> roomsById = roomRepository.findAllById(roomIds)
+                .stream()
+                .collect(Collectors.toMap(Room::getId, Function.identity()));
+
+        List<Invoice> createdInvoices = new ArrayList<>();
         LocalDate issueDate = LocalDate.now();
         LocalDate dueDate = issueDate.plusDays(building.getPaymentDueDays());
 
-        for (Contract contract : activeContracts) {
-            if (invoiceRepository.existsByContractIdAndBillingMonth(contract.getId(), request.billingMonth())) {
-                continue;
-            }
-
+        for (Contract contract : contractsToBill) {
             int activeOccupants = (int) Math.max(
                     1L,
-                    contractMemberRepository.countByContractIdAndIsActiveTrue(contract.getId())
+                    memberCountByContract.getOrDefault(contract.getId(), 1L)
             );
 
             LocalDate effectiveStart = contract.getStartDate().isAfter(monthStart) ? contract.getStartDate() : monthStart;
             LocalDate effectiveEnd = contract.getEndDate().isBefore(monthEnd) ? contract.getEndDate() : monthEnd;
             int billedDays = (int) ChronoUnit.DAYS.between(effectiveStart, effectiveEnd) + 1;
 
-            List<MeterReading> roomReadings = meterReadingRepository.findByRoomIdAndBillingMonth(
-                    contract.getRoomId(), request.billingMonth()
+            Map<UUID, MeterReading> readingByService = readingsByRoomAndService.getOrDefault(
+                    contract.getRoomId(), Map.of()
             );
-            Map<UUID, MeterReading> readingByService = roomReadings.stream()
-                    .collect(Collectors.toMap(MeterReading::getServiceConfigId, Function.identity(), (a, b) -> a));
 
             Invoice invoice = Invoice.builder()
                     .invoiceCode(generateInvoiceCode(request.billingMonth()))
@@ -218,15 +248,14 @@ public class InvoiceCalculationService {
             savedInvoice.setSubtotalAmount(subtotal.setScale(2, RoundingMode.HALF_UP));
             savedInvoice.setAdjustmentAmount(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
             savedInvoice.setTotalAmount(subtotal.setScale(2, RoundingMode.HALF_UP));
-            Room room = roomRepository.findById(contract.getRoomId()).orElse(null);
+            Room room = roomsById.get(contract.getRoomId());
             String transferNote = buildTransferContent(savedInvoice, building, room);
             savedInvoice.setVietqrContent(vietQrGenerator.buildVietQrUrl(building, savedInvoice.getTotalAmount(), transferNote));
 
-            Invoice finalSaved = invoiceRepository.save(savedInvoice);
-            generated.add(enrichSingleInvoice(finalSaved));
+            createdInvoices.add(invoiceRepository.save(savedInvoice));
         }
 
-        return generated;
+        return enrichInvoicesBatch(createdInvoices, true);
     }
 
     @Transactional
@@ -334,6 +363,48 @@ public class InvoiceCalculationService {
                 .map(this::toItemResponse)
                 .toList();
         return toResponse(invoice, building, room, tenant, items);
+    }
+
+    public List<InvoiceResponse> enrichInvoicesBatch(List<Invoice> invoices, boolean includeItems) {
+        if (invoices.isEmpty()) {
+            return List.of();
+        }
+        Set<UUID> buildingIds = invoices.stream().map(Invoice::getBuildingId).collect(Collectors.toSet());
+        Map<UUID, Building> buildingsById = buildingRepository.findAllById(buildingIds)
+                .stream()
+                .collect(Collectors.toMap(Building::getId, Function.identity()));
+
+        Set<UUID> roomIds = invoices.stream().map(Invoice::getRoomId).collect(Collectors.toSet());
+        Map<UUID, Room> roomsById = roomRepository.findAllById(roomIds)
+                .stream()
+                .collect(Collectors.toMap(Room::getId, Function.identity()));
+
+        Set<UUID> tenantIds = invoices.stream().map(Invoice::getTenantUserId).collect(Collectors.toSet());
+        Map<UUID, User> usersById = userRepository.findAllById(tenantIds)
+                .stream()
+                .collect(Collectors.toMap(User::getId, Function.identity()));
+
+        Map<UUID, List<InvoiceItemResponse>> itemsByInvoice = Map.of();
+        if (includeItems) {
+            Set<UUID> invoiceIds = invoices.stream().map(Invoice::getId).collect(Collectors.toSet());
+            itemsByInvoice = invoiceItemRepository.findByInvoiceIdInOrderByCreatedAtAsc(invoiceIds)
+                    .stream()
+                    .collect(Collectors.groupingBy(
+                            InvoiceItem::getInvoiceId,
+                            Collectors.mapping(this::toItemResponse, Collectors.toList())
+                    ));
+        }
+
+        Map<UUID, List<InvoiceItemResponse>> finalItemsMap = itemsByInvoice;
+        return invoices.stream()
+                .map(inv -> toResponse(
+                        inv,
+                        buildingsById.get(inv.getBuildingId()),
+                        roomsById.get(inv.getRoomId()),
+                        usersById.get(inv.getTenantUserId()),
+                        finalItemsMap.getOrDefault(inv.getId(), List.of())
+                ))
+                .toList();
     }
 
     private List<InvoiceResponse> enrichInvoiceList(List<Invoice> invoices, Map<UUID, Building> buildingsById) {

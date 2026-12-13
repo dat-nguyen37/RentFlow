@@ -2,6 +2,7 @@ package com.rentflow.module.contract.repository;
 
 import com.rentflow.module.contract.domain.Contract;
 import com.rentflow.module.contract.domain.ContractStatus;
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -14,6 +15,8 @@ public interface ContractRepository extends JpaRepository<Contract, UUID> {
     List<Contract> findByBuildingIdOrderByCreatedAtDesc(UUID buildingId);
 
     List<Contract> findByTenantUserIdOrderByCreatedAtDesc(UUID tenantUserId);
+
+    List<Contract> findByStatusAndEndDate(ContractStatus status, LocalDate endDate);
 
     boolean existsByRoomIdAndStatusIn(UUID roomId, Collection<ContractStatus> statuses);
 

@@ -2,6 +2,7 @@ package com.rentflow.module.building.service;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.cache.RedisCacheService;
 import com.rentflow.module.building.domain.Building;
 import com.rentflow.module.building.domain.Room;
 import com.rentflow.module.building.domain.RoomStatus;
@@ -26,6 +27,7 @@ public class BuildingService {
     private final BuildingRepository buildingRepository;
     private final RoomRepository roomRepository;
     private final BuildingAccessService buildingAccessService;
+    private final RedisCacheService redisCacheService;
 
     @Transactional(readOnly = true)
     public List<BuildingResponse> listBuildings(UserPrincipal principal) {
@@ -76,6 +78,7 @@ public class BuildingService {
                 .build();
 
         Building saved = buildingRepository.save(building);
+        redisCacheService.evict(RedisCacheService.PUBLIC_FILTERS_KEY);
         return toResponse(saved, List.of());
     }
 
@@ -103,6 +106,7 @@ public class BuildingService {
         building.setPaymentDueDays(request.paymentDueDays());
 
         Building saved = buildingRepository.save(building);
+        redisCacheService.evict(RedisCacheService.PUBLIC_FILTERS_KEY);
         List<Room> rooms = roomRepository.findByBuildingIdOrderByFloorAscRoomNumberAsc(buildingId);
         return toResponse(saved, rooms);
     }
@@ -115,6 +119,7 @@ public class BuildingService {
             throw new BusinessException(ErrorCode.INVALID_REQUEST, "Không thể xóa khu trọ đang có phòng cho thuê");
         }
         buildingRepository.delete(building);
+        redisCacheService.evict(RedisCacheService.PUBLIC_FILTERS_KEY);
     }
 
     private BuildingResponse toResponse(Building building, List<Room> rooms) {

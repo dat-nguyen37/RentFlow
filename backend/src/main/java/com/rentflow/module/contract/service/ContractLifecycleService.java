@@ -535,6 +535,15 @@ public class ContractLifecycleService {
                 .stream()
                 .collect(Collectors.toMap(User::getId, Function.identity()));
 
+        Set<UUID> contractIds = contracts.stream().map(Contract::getId).collect(Collectors.toSet());
+        Map<UUID, Long> activeMemberCounts = contractMemberRepository
+                .countActiveMembersByContractIds(contractIds)
+                .stream()
+                .collect(Collectors.toMap(
+                        ContractMemberRepository.ContractActiveMemberCount::getContractId,
+                        ContractMemberRepository.ContractActiveMemberCount::getActiveCount
+                ));
+
         return contracts.stream()
                 .map(c -> toResponse(
                         c,
@@ -542,7 +551,7 @@ public class ContractLifecycleService {
                         roomsById.get(c.getRoomId()),
                         usersById.get(c.getTenantUserId()),
                         usersById.get(c.getLandlordUserId()),
-                        contractMemberRepository.countByContractIdAndIsActiveTrue(c.getId())
+                        activeMemberCounts.getOrDefault(c.getId(), 0L)
                 ))
                 .toList();
     }

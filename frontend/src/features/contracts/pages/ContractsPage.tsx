@@ -30,7 +30,9 @@ import { CreateContractDialog } from '@/features/contracts/components/CreateCont
 import { useManageContractsQuery } from '@/features/contracts/hooks/useContracts';
 import type { ContractStatus } from '@/features/contracts/types/contract.types';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
+import { AppTablePagination } from '@/shared/components/AppTablePagination';
 import { CONTRACT_STATUS_MAP } from '@/shared/constants/statusMaps';
+import { useTablePagination } from '@/shared/hooks/useTablePagination';
 import { formatDate, formatVnd } from '@/shared/utils/format';
 
 export function ContractsPage() {
@@ -52,6 +54,7 @@ export function ContractsPage() {
   const activeCount = contracts.filter((c) => c.status === 'ACTIVE').length;
   const pendingSignCount = contracts.filter((c) => c.status === 'PENDING_SIGNATURES').length;
   const terminatedCount = contracts.filter((c) => c.status === 'TERMINATED').length;
+  const pagination = useTablePagination(contracts, 10);
 
   return (
     <Stack spacing={3}>
@@ -191,7 +194,7 @@ export function ContractsPage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {contracts.map((contract) => {
+              {pagination.paginatedItems.map((contract) => {
                 const meta = CONTRACT_STATUS_MAP[contract.status];
                 return (
                   <TableRow key={contract.id} hover>
@@ -258,6 +261,13 @@ export function ContractsPage() {
               })}
             </TableBody>
           </Table>
+          <AppTablePagination
+            count={pagination.totalCount}
+            page={pagination.page}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={pagination.setPage}
+            onRowsPerPageChange={pagination.setRowsPerPage}
+          />
         </TableContainer>
       )}
 

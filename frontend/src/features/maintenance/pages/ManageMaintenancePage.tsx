@@ -35,11 +35,13 @@ import type {
   MaintenanceTicket,
 } from '@/features/maintenance/types/maintenance.types';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
+import { AppTablePagination } from '@/shared/components/AppTablePagination';
 import {
   MAINTENANCE_CATEGORY_LABELS,
   MAINTENANCE_PRIORITY_MAP,
   MAINTENANCE_STATUS_MAP,
 } from '@/shared/constants/statusMaps';
+import { useTablePagination } from '@/shared/hooks/useTablePagination';
 import { formatDateTime, formatVnd } from '@/shared/utils/format';
 
 export function ManageMaintenancePage() {
@@ -62,6 +64,7 @@ export function ManageMaintenancePage() {
     priority: priorityFilter || undefined,
   });
   const updateMutation = useUpdateMaintenanceMutation();
+  const pagination = useTablePagination(tickets, 10);
 
   const openEdit = (ticket: MaintenanceTicket) => {
     setEditingTicket(ticket);
@@ -192,7 +195,7 @@ export function ManageMaintenancePage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {tickets.map((t) => {
+              {pagination.paginatedItems.map((t) => {
                 const statusMeta = MAINTENANCE_STATUS_MAP[t.status];
                 const prioMeta = MAINTENANCE_PRIORITY_MAP[t.priority];
                 return (
@@ -246,6 +249,13 @@ export function ManageMaintenancePage() {
               })}
             </TableBody>
           </Table>
+          <AppTablePagination
+            count={pagination.totalCount}
+            page={pagination.page}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={pagination.setPage}
+            onRowsPerPageChange={pagination.setRowsPerPage}
+          />
         </TableContainer>
       )}
 

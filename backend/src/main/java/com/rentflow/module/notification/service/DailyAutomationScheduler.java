@@ -65,10 +65,10 @@ public class DailyAutomationScheduler {
 
     public int processInvoiceReminders(LocalDate today) {
         LocalDate targetDueDate = today.plusDays(3);
-        List<Invoice> candidates = invoiceRepository.findAll().stream()
-                .filter(i -> i.getStatus() == InvoiceStatus.ISSUED || i.getStatus() == InvoiceStatus.PARTIALLY_PAID)
-                .filter(i -> targetDueDate.equals(i.getDueDate()))
-                .toList();
+        List<Invoice> candidates = invoiceRepository.findByStatusInAndDueDate(
+                List.of(InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID),
+                targetDueDate
+        );
 
         int count = 0;
         for (Invoice inv : candidates) {
@@ -89,10 +89,10 @@ public class DailyAutomationScheduler {
     }
 
     public int processOverdueInvoices(LocalDate today) {
-        List<Invoice> overdueList = invoiceRepository.findAll().stream()
-                .filter(i -> i.getStatus() == InvoiceStatus.ISSUED || i.getStatus() == InvoiceStatus.PARTIALLY_PAID)
-                .filter(i -> i.getDueDate().isBefore(today))
-                .toList();
+        List<Invoice> overdueList = invoiceRepository.findByStatusInAndDueDateBefore(
+                List.of(InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID),
+                today
+        );
 
         int count = 0;
         for (Invoice inv : overdueList) {
@@ -117,10 +117,10 @@ public class DailyAutomationScheduler {
 
     public int processExpiringContracts(LocalDate today) {
         LocalDate targetEndDate = today.plusDays(30);
-        List<Contract> expiring = contractRepository.findAll().stream()
-                .filter(c -> c.getStatus() == ContractStatus.ACTIVE)
-                .filter(c -> targetEndDate.equals(c.getEndDate()))
-                .toList();
+        List<Contract> expiring = contractRepository.findByStatusAndEndDate(
+                ContractStatus.ACTIVE,
+                targetEndDate
+        );
 
         int count = 0;
         for (Contract contract : expiring) {

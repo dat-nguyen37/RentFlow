@@ -2,6 +2,7 @@ package com.rentflow.module.building.service;
 
 import com.rentflow.common.exception.BusinessException;
 import com.rentflow.common.exception.ErrorCode;
+import com.rentflow.infrastructure.cache.RedisCacheService;
 import com.rentflow.module.building.domain.Room;
 import com.rentflow.module.building.domain.RoomAsset;
 import com.rentflow.module.building.domain.RoomStatus;
@@ -29,6 +30,7 @@ public class RoomService {
     private final RoomRepository roomRepository;
     private final RoomAssetRepository roomAssetRepository;
     private final BuildingAccessService buildingAccessService;
+    private final RedisCacheService redisCacheService;
 
     @Transactional(readOnly = true)
     public List<RoomResponse> listRooms(UUID buildingId, RoomStatus status, Integer floor, UserPrincipal principal) {
@@ -141,6 +143,7 @@ public class RoomService {
         }
 
         Room saved = roomRepository.save(room);
+        redisCacheService.evict(RedisCacheService.PUBLIC_FILTERS_KEY);
         return toResponse(saved, roomAssetRepository.countByRoomId(roomId));
     }
 
