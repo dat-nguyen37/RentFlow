@@ -5,6 +5,7 @@ import SpaceDashboardRoundedIcon from '@mui/icons-material/SpaceDashboardRounded
 import { AppBar, Box, Button, Container, Stack, Toolbar, Typography } from '@mui/material';
 import { Link as RouterLink, Outlet } from 'react-router-dom';
 import { getHomePathByRole, useAuthStore } from '@/features/auth/store/authStore';
+import { PageTransition } from '@/shared/components/PageTransition';
 
 export function PublicLayout() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -86,7 +87,9 @@ export function PublicLayout() {
       </AppBar>
 
       <Box component="main" className="flex-1">
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </Box>
 
       <Box component="footer" className="border-t border-slate-200 bg-white py-6 mt-12">

@@ -184,7 +184,7 @@ export function BuildingsPage() {
         </Card>
       ) : (
         <Grid container spacing={2.5}>
-          {buildings.map((building) => {
+          {buildings.map((building, index) => {
             const occupancyRate =
               building.totalRooms > 0
                 ? Math.round((building.occupiedRooms / building.totalRooms) * 100)
@@ -192,16 +192,20 @@ export function BuildingsPage() {
             const hasVietQr = Boolean(building.bankCode && building.bankAccountNumber);
 
             return (
-              <Grid size={{ xs: 12, lg: 6 }} key={building.id}>
+              <Grid
+                size={{ xs: 12, lg: 6 }}
+                key={building.id}
+                className="rf-stagger-item"
+                style={{ animationDelay: `${Math.min(index * 70, 350)}ms` }}
+              >
                 <Card
                   variant="outlined"
+                  className="rf-card-interactive"
                   sx={{
-                    borderRadius: 3,
+                    borderRadius: 3.5,
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    transition: 'box-shadow 0.2s',
-                    '&:hover': { boxShadow: 2 },
                   }}
                 >
                   <CardContent sx={{ flex: 1 }}>

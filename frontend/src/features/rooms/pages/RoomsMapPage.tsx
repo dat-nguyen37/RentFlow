@@ -302,22 +302,26 @@ export function RoomsMapPage() {
               </Stack>
 
               <Grid container spacing={2}>
-                {floorRooms.map((room) => {
+                {floorRooms.map((room, index) => {
                   const statusMeta = ROOM_STATUS_MAP[room.status];
                   const accentColor = STATUS_BORDER_COLORS[room.status] ?? '#94a3b8';
                   const coverPhoto = room.photos[0];
 
                   return (
-                    <Grid size={{ xs: 12, sm: 6, md: 4, xl: 3 }} key={room.id}>
+                    <Grid
+                      size={{ xs: 12, sm: 6, md: 4, xl: 3 }}
+                      key={room.id}
+                      className="rf-stagger-item"
+                      style={{ animationDelay: `${Math.min(index * 55, 360)}ms` }}
+                    >
                       <Card
                         variant="outlined"
+                        className="rf-card-interactive"
                         sx={{
-                          borderRadius: 3,
+                          borderRadius: 3.5,
                           borderTop: `4px solid ${accentColor}`,
                           overflow: 'hidden',
                           height: '100%',
-                          transition: 'transform 0.15s, box-shadow 0.15s',
-                          '&:hover': { transform: 'translateY(-2px)', boxShadow: 3 },
                         }}
                       >
                         <CardActionArea
@@ -325,12 +329,15 @@ export function RoomsMapPage() {
                           sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                         >
                           {coverPhoto && (
-                            <Box
-                              component="img"
-                              src={coverPhoto}
-                              alt={`Phòng ${room.roomNumber}`}
-                              sx={{ width: '100%', height: 120, objectFit: 'cover' }}
-                            />
+                            <Box className="overflow-hidden" sx={{ height: 126 }}>
+                              <Box
+                                component="img"
+                                src={coverPhoto}
+                                alt={`Phòng ${room.roomNumber}`}
+                                className="rf-img-zoom"
+                                sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                              />
+                            </Box>
                           )}
                           <CardContent sx={{ flex: 1 }}>
                             <Stack

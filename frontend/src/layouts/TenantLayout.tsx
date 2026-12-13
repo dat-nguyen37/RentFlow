@@ -20,6 +20,7 @@ import {
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useLogoutMutation } from '@/features/auth/hooks/useAuth';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { PageTransition } from '@/shared/components/PageTransition';
 
 const TENANT_TABS = [
   { label: 'Trang chủ', path: '/tenant/home', icon: <HomeRoundedIcon /> },
@@ -82,7 +83,9 @@ export function TenantLayout() {
       </AppBar>
 
       <Container maxWidth="sm" component="main" className="flex-1 py-4">
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </Container>
 
       <Paper

@@ -15,7 +15,11 @@ services:
     volumes:
       - rentflow_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rentflow} -d ${POSTGRES_DB:-rentflow}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-rentflow} -d ${POSTGRES_DB:-rentflow}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -71,7 +75,14 @@ services:
     volumes:
       - rentflow_redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-rentflow_redis_secret}", "ping"]
+      test:
+        [
+          "CMD",
+          "redis-cli",
+          "-a",
+          "${REDIS_PASSWORD:-rentflow_redis_secret}",
+          "ping",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -97,7 +108,7 @@ services:
       - "--storage.tsdb.path=/prometheus"
       - "--storage.tsdb.retention.time=15d"
     ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
+      - "${PROMETHEUS_PORT:-9091}:9090"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

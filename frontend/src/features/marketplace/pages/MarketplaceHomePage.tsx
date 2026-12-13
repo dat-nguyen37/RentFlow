@@ -109,8 +109,16 @@ export function MarketplaceHomePage() {
   return (
     <Box>
       {/* Hero + Search Header */}
-      <Box className="bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-600 text-white py-10 sm:py-14">
-        <Container maxWidth="lg">
+      <Box className="rf-hero-mesh relative overflow-hidden text-white py-12 sm:py-16">
+        <Box
+          className="rf-float-orb pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full"
+          sx={{ background: 'radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%)' }}
+        />
+        <Box
+          className="rf-float-orb-delayed pointer-events-none absolute -bottom-24 left-1/4 w-96 h-96 rounded-full"
+          sx={{ background: 'radial-gradient(circle, rgba(52,211,153,0.22) 0%, transparent 70%)' }}
+        />
+        <Container maxWidth="lg" className="relative z-10">
           <Stack spacing={2.5} maxWidth={780}>
             <Chip
               label="Tìm phòng trọ & Căn hộ dịch vụ minh bạch"
@@ -337,23 +345,27 @@ export function MarketplaceHomePage() {
         ) : (
           <>
             <Grid container spacing={2.5}>
-              {pageData.items.map((room) => {
+              {pageData.items.map((room, index) => {
                 const statusMeta = ROOM_STATUS_MAP[room.status];
                 const coverPhoto = room.photos[0];
                 const title = room.listingTitle || `${room.buildingName} — Phòng ${room.roomNumber}`;
 
                 return (
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }} key={room.id}>
+                  <Grid
+                    size={{ xs: 12, sm: 6, md: 4 }}
+                    key={room.id}
+                    className="rf-stagger-item"
+                    style={{ animationDelay: `${Math.min(index * 55, 420)}ms` }}
+                  >
                     <Card
                       variant="outlined"
+                      className="rf-card-interactive"
                       sx={{
-                        borderRadius: 3,
+                        borderRadius: 3.5,
                         height: '100%',
                         overflow: 'hidden',
                         display: 'flex',
                         flexDirection: 'column',
-                        transition: 'transform 0.15s, box-shadow 0.15s',
-                        '&:hover': { transform: 'translateY(-3px)', boxShadow: 4 },
                       }}
                     >
                       <CardActionArea
@@ -361,12 +373,13 @@ export function MarketplaceHomePage() {
                         to={`/rooms/${room.id}`}
                         sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                       >
-                        <Box className="relative bg-slate-200" sx={{ height: 196 }}>
+                        <Box className="relative bg-slate-200 overflow-hidden" sx={{ height: 204 }}>
                           {coverPhoto ? (
                             <Box
                               component="img"
                               src={coverPhoto}
                               alt={title}
+                              className="rf-img-zoom"
                               sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                             />
                           ) : (

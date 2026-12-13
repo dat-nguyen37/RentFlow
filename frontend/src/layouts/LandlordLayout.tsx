@@ -28,6 +28,7 @@ import { useState, type ReactNode } from 'react';
 import { Link as RouterLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useLogoutMutation } from '@/features/auth/hooks/useAuth';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { PageTransition } from '@/shared/components/PageTransition';
 import { USER_ROLE_LABELS } from '@/shared/constants/statusMaps';
 
 const DRAWER_WIDTH = 264;
@@ -90,11 +91,13 @@ export function LandlordLayout() {
               to={item.path}
               onClick={() => setMobileOpen(false)}
               sx={{
-                borderRadius: 2,
+                borderRadius: 2.5,
                 color: active ? '#ffffff' : 'rgba(226,232,240,0.78)',
-                bgcolor: active ? 'rgba(16, 185, 129, 0.22)' : 'transparent',
+                bgcolor: active ? 'rgba(16, 185, 129, 0.24)' : 'transparent',
+                boxShadow: active ? 'inset 3px 0 0 #34d399' : 'none',
                 '&:hover': {
-                  bgcolor: active ? 'rgba(16, 185, 129, 0.28)' : 'rgba(255,255,255,0.06)',
+                  bgcolor: active ? 'rgba(16, 185, 129, 0.3)' : 'rgba(255,255,255,0.07)',
+                  transform: 'translateX(3px)',
                 },
               }}
             >
@@ -215,7 +218,9 @@ export function LandlordLayout() {
         </AppBar>
 
         <Box component="main" className="flex-1 p-4 sm:p-6">
-          <Outlet />
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
         </Box>
       </Box>
     </Box>

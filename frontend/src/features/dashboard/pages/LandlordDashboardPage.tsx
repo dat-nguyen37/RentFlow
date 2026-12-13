@@ -113,8 +113,15 @@ export function LandlordDashboardPage() {
         <>
           {/* Core KPIs */}
           <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-              <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }} className="rf-stagger-item" style={{ animationDelay: '0ms' }}>
+              <Card
+                variant="outlined"
+                className="rf-card-interactive"
+                sx={{
+                  borderRadius: 3.5,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)',
+                }}
+              >
                 <CardContent>
                   <Typography variant="caption" color="text.secondary" fontWeight={600}>
                     Tỷ lệ lấp đầy ({summary.totalBuildings} khu)
@@ -135,8 +142,15 @@ export function LandlordDashboardPage() {
               </Card>
             </Grid>
 
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-              <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }} className="rf-stagger-item" style={{ animationDelay: '70ms' }}>
+              <Card
+                variant="outlined"
+                className="rf-card-interactive"
+                sx={{
+                  borderRadius: 3.5,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%)',
+                }}
+              >
                 <CardContent>
                   <Typography variant="caption" color="text.secondary" fontWeight={600}>
                     Doanh thu thực thu tháng này
@@ -151,8 +165,15 @@ export function LandlordDashboardPage() {
               </Card>
             </Grid>
 
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-              <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }} className="rf-stagger-item" style={{ animationDelay: '140ms' }}>
+              <Card
+                variant="outlined"
+                className="rf-card-interactive"
+                sx={{
+                  borderRadius: 3.5,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #eff6ff 100%)',
+                }}
+              >
                 <CardContent>
                   <Typography variant="caption" color="text.secondary" fontWeight={600}>
                     Lợi nhuận ròng tháng này
@@ -172,8 +193,15 @@ export function LandlordDashboardPage() {
               </Card>
             </Grid>
 
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-              <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }} className="rf-stagger-item" style={{ animationDelay: '210ms' }}>
+              <Card
+                variant="outlined"
+                className="rf-card-interactive"
+                sx={{
+                  borderRadius: 3.5,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #fef2f2 100%)',
+                }}
+              >
                 <CardContent>
                   <Typography variant="caption" color="text.secondary" fontWeight={600}>
                     Công nợ chưa thu
