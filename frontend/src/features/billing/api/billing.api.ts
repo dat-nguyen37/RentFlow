@@ -135,4 +135,13 @@ export const billingApi = {
     );
     return response.data.data;
   },
+
+  async simulateSepayPayment(invoiceId: string, amount?: number): Promise<{ message: string; status: string }> {
+    const response = await axiosClient.post<ApiResponse<{ message: string; status: string }>>(
+      `/api/v1/manage/invoices/${invoiceId}/payments/simulate-sepay`,
+      null,
+      { params: amount ? { amount } : undefined },
+    );
+    return response.data.data;
+  },
 };

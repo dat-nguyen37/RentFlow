@@ -61,6 +61,9 @@ spring:
 app:
   seed:
     enabled: ${APP_SEED_ENABLED:true}
+  sepay:
+    enabled: ${SEPAY_ENABLED:true}
+    api-key: ${SEPAY_WEBHOOK_API_KEY:rentflow-dev-sepay-key}
   jwt:
     secret: ${JWT_SECRET:cmVudGZsb3ctZGV2LXNlY3JldC1rZXktbXVzdC1iZS1hdC1sZWFzdC0yNTYtYml0cy1sb25nLTIwMjY=}
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}

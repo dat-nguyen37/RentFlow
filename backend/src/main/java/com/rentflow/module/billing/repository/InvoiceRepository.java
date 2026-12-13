@@ -28,6 +28,8 @@ public interface InvoiceRepository extends JpaRepository<Invoice, UUID> {
 
     List<Invoice> findByStatusInAndDueDateBefore(Collection<InvoiceStatus> statuses, LocalDate dueDate);
 
+    java.util.Optional<Invoice> findByInvoiceCodeIgnoreCase(String invoiceCode);
+
     boolean existsByContractIdAndBillingMonth(UUID contractId, String billingMonth);
 
     boolean existsByInvoiceCode(String invoiceCode);

@@ -119,3 +119,17 @@ export function useRecordPaymentMutation(invoiceId: string) {
     },
   });
 }
+
+export function useSimulateSepayMutation(invoiceId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (amount?: number) => billingApi.simulateSepayPayment(invoiceId, amount),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: BILLING_QUERY_KEYS.payments(invoiceId) });
+      queryClient.invalidateQueries({ queryKey: BILLING_QUERY_KEYS.invoiceDetail(invoiceId) });
+      queryClient.invalidateQueries({ queryKey: BILLING_QUERY_KEYS.invoicesAll });
+      queryClient.invalidateQueries({ queryKey: ['expenses-cashflow'] });
+      queryClient.invalidateQueries({ queryKey: ['manage-dashboard'] });
+    },
+  });
+}

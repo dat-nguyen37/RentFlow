@@ -33,6 +33,7 @@ import {
   useInvoicePaymentsQuery,
   useIssueInvoiceMutation,
   useRecordPaymentMutation,
+  useSimulateSepayMutation,
 } from '@/features/billing/hooks/useBilling';
 import type { PaymentMethod } from '@/features/billing/types/billing.types';
 import { extractApiErrorMessage } from '@/shared/api/axiosClient';
@@ -51,6 +52,7 @@ export function InvoiceDetailDrawer({ invoiceId, onClose }: InvoiceDetailDrawerP
   const addAdjustmentMutation = useAddInvoiceAdjustmentMutation(invoiceId ?? '');
   const issueMutation = useIssueInvoiceMutation();
   const paymentMutation = useRecordPaymentMutation(invoiceId ?? '');
+  const simulateSepayMutation = useSimulateSepayMutation(invoiceId ?? '');
 
   const [adjDesc, setAdjDesc] = useState('');
   const [adjAmount, setAdjAmount] = useState<number>(0);
@@ -352,6 +354,31 @@ export function InvoiceDetailDrawer({ invoiceId, onClose }: InvoiceDetailDrawerP
                       <Typography variant="body2">
                         Số tiền: <strong>{formatVnd(invoice.remainingAmount)}</strong>
                       </Typography>
+                      {canPay && invoice.remainingAmount > 0 && (
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          color="primary"
+                          sx={{ mt: 1.5 }}
+                          disabled={simulateSepayMutation.isPending}
+                          onClick={async () => {
+                            setFeedback(null);
+                            try {
+                              const res = await simulateSepayMutation.mutateAsync(undefined);
+                              setFeedback({ type: 'success', text: res.message });
+                            } catch (err) {
+                              setFeedback({
+                                type: 'error',
+                                text: extractApiErrorMessage(err, 'Giả lập SePay thất bại'),
+                              });
+                            }
+                          }}
+                        >
+                          {simulateSepayMutation.isPending
+                            ? 'Đang gọi SePay Webhook...'
+                            : 'Giả lập tiền về tự động (SePay)'}
+                        </Button>
+                      )}
                     </Grid>
                   </Grid>
                 </Box>

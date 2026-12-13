@@ -21,3 +21,10 @@ docker-compose up -d
 cd backend && ./mvnw spring-boot:run
 cd frontend && npm install && npm run dev
 ```
+
+## 4. Tích hợp SePay Webhook (Tự động gạch nợ VietQR)
+
+- **Endpoint nhận Webhook:** `POST /api/v1/public/webhooks/sepay`
+- **Xác thực:** Header `Authorization: Apikey <SEPAY_WEBHOOK_API_KEY>` (mặc định dev: `rentflow-dev-sepay-key`, cấu hình qua biến môi trường `SEPAY_WEBHOOK_API_KEY` và `SEPAY_ENABLED`).
+- **Cơ chế đối soát:** Tự động tách mã hóa đơn (`INV-YYYYMM-XXXX`) từ nội dung chuyển khoản, chống trùng bằng Redis distributed lock + `transaction_ref`, cập nhật trạng thái `PARTIALLY_PAID` / `PAID` (Optimistic Locking `@Version`) và bắn thông báo cho cả Chủ trọ lẫn Khách thuê.
+- **Test nhanh ở môi trường Local:** Mở chi tiết hóa đơn trên trang Quản lý và bấm nút **"Giả lập tiền về tự động (SePay)"** (gọi `POST /api/v1/manage/invoices/{invoiceId}/payments/simulate-sepay`).

@@ -16,4 +16,6 @@ public interface PaymentTransactionRepository extends JpaRepository<PaymentTrans
             OffsetDateTime start,
             OffsetDateTime end
     );
+
+    boolean existsByTransactionRef(String transactionRef);
 }
